@@ -31,6 +31,7 @@ The original block, and its block entity data if it had any, is remembered when 
 | Right-clicking the block | The interaction is refused, so a ghost chest or furnace can never be opened. |
 | Explosions | The position is taken out of the blast, so the ghost survives and drops nothing. |
 | Pistons | The block can't be moved, so it can never be pushed off its registered position. |
+| Fluids | Water and lava treat the block as a wall and flow around it, so they can't wash it away or make it drop. When it expires, the fluids next to it flow into the space. |
 
 Ghost blocks are also placed and removed without neighbour updates and with drops turned off, so they don't trigger redstone, observers or gravity, and replacing a block never drops it.
 

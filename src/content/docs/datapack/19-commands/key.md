@@ -12,7 +12,7 @@ Does from chat what [`apoli:force_key_pressed`](/docs/datapack/entity-actions/fo
 | --- | --- |
 | `press <targets> <key> [<duration>]` | Holds `key` for `duration` ticks (default `1`). |
 | `hold <targets> <key>` | Holds `key` down until `release` or `clear` lets go of it. |
-| `release <targets> <key>` | Ends a hold that is still running. |
+| `release <targets> <key>` | Lets go of `key`. It ends a hold that is still running and, on a player, also lets go of the key they are holding down themselves until they press it again. |
 | `clear <targets>` | Releases every key currently forced on the targets. |
 | `list <targets>` | Prints the keys each target is holding, marking the forced ones. |
 | `scroll <targets> up\|down [<count>]` | Feeds `count` scroll notches (default `1`) to [`apoli:action_on_scroll_wheel`](/docs/datapack/powers/action_on_scroll_wheel). |
@@ -69,3 +69,4 @@ The same pattern drives an attack, an ability, or anything else you would otherw
 - `press` and `hold` on a player go to their client, so they need Apoli installed there. Every other entity is handled entirely on the server.
 - A key that is already being forced keeps whichever duration is longer, instead of restarting the timer. A `press` on a key that `hold` is holding doesn't shorten the hold.
 - `list` shows real presses as well as forced ones, so on a player it is also a live readout of what they are holding.
+- `release` on a player works on keys they are pressing themselves, not only on forced ones. `apoli:key release @p key.use` stops them eating or drawing a bow while they still hold the button.

@@ -2,7 +2,6 @@
 title: "Voice Disabled (Entity Condition Type)"
 description: "Checks whether the entity has voice chat turned off or isn't connected to it."
 navigation_title: "Voice Disabled"
-aliases: ["voice_muted"]
 ---
 
 Checks whether the entity has voice chat disabled or isn't connected to it at all, which includes players who don't have Simple Voice Chat on their client. On a server without Simple Voice Chat it reads `false`, like the other voice conditions, and so do `apoli:voice_disabled` and `apoli:voice_muted` on a server without Birdsong. A chat fallback that only tests this condition stays off on those servers.

@@ -9,7 +9,7 @@ Replaces the holder's player model while the power is active. The new model can 
 Type ID: `apoli:modify_player_model`
 
 > [!NOTE]
-> This is a client-side rendering power and only affects players. The power's regular `condition` field equips and unequips the model: while the condition holds the model is applied, and when it fails (or the power is lost) the player's own model or avatar comes back.
+> This is a client-side rendering power and only affects players. Every client draws it, so other players see the holder transformed too. The power's regular `condition` field equips and unequips the model: while the condition holds the model is applied, and when it fails (or the power is lost) the player's own model or avatar comes back.
 
 ## Fields
 
@@ -30,10 +30,10 @@ Six models ship with Apoli itself, so `model` can name them without any addon:
 | `apoli:six_arms` | Two extra pairs of arms below the first, fanned out from the shoulder. All three pairs follow the vanilla arm animation. |
 | `apoli:stinkfly` | An insect stance: a two-segment abdomen, a head set forward, and a second pair of legs that mirror the first. |
 | `apoli:digi_legs` | Digitigrade legs. Each leg becomes a thigh, shin and paw that fold like an animal's. |
-| `apoli:centaur` | The player's own head, torso and arms raised onto a four-legged horse body. The player's legs are hidden, and the horse's legs trot with the player's own movement. |
+| `apoli:centaur` | The player's own head, torso and arms raised onto a four-legged horse body. The player's legs are hidden. The horse walks with a horse's gait, gallops while the player sprints and rears into a leap when they jump, and the rider's body leans with it. |
 | `apoli:vanilla` | The player's ordinary model, unchanged. Use it when you only want `animations`. |
 
-They are real player models, so the holder's own skin is drawn on them (wide and slim are both baked), and armour, held items, the cape and every vanilla animation keep working.
+They are real player models, so the holder's own skin is drawn on them (wide and slim are both baked), and armour, held items, the cape and every vanilla animation keep working. The whole model hides when the player is invisible, horse half included, and spectators see it faded like any invisible player.
 
 The horse half of `apoli:centaur` is drawn from its own texture, `apoli:textures/entity/centaur/horse.png`. It is a standard 64 × 64 horse skin, so any horse texture drops straight in. Override it for everyone with a resource pack, or per power with `texture_location`.
 

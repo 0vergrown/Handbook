@@ -15,7 +15,7 @@ Type ID: `apoli:force_key_pressed` (aliases `apoli:press_key` and `apoli:force_k
 | --- | --- | --- | --- |
 | `key` | [Key](/docs/datapack/data-types/key) | `key.apoli.primary_active` | The key to press: any vanilla or modded keybind translation key, or an Apoli active key. |
 | `duration` | [Integer](/docs/datapack/data-types/integer) | `1` | How many ticks to hold it. Values below `1` are clamped to `1`. |
-| `release` | [Boolean](/docs/datapack/data-types/boolean) | `false` | Cancels a force that is still running on this key instead of starting one. |
+| `release` | [Boolean](/docs/datapack/data-types/boolean) | `false` | Lets go of the key instead of pressing it. It ends a force that is still running on the key, and on a player it also lets go of the key they are holding down themselves. That key stays up until they release it and press it again. |
 
 On a player, the forced key reads as both held and just clicked, so it drives movement, attacking, using items, opening menus and any Apoli active power bound to that key. Because the press is real input on the client, [`apoli:key_pressed`](/docs/datapack/entity-conditions/key_pressed) conditions and [`apoli:action_on_key_sequence`](/docs/datapack/powers/action_on_key_sequence) see it too.
 
@@ -68,15 +68,17 @@ March the target forward for two seconds:
 }
 ```
 
-Stop a force that is still running:
+Make the target let go of the use key:
 
 ```json
 {
   "type": "apoli:force_key_pressed",
-  "key": "key.forward",
+  "key": "key.use",
   "release": true
 }
 ```
+
+A player who is eating, drinking, drawing a bow or blocking with a shield stops at once, even with the button still held down, and has to press it again to carry on. A force still running on the key ends too.
 
 ## Notes
 

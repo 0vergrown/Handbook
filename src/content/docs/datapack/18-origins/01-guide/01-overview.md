@@ -40,6 +40,7 @@ Origins live in `data/<namespace>/origins/`, and the file name is the origin's I
 | `name_scroll_speed` | [Float](/docs/datapack/data-types/float) | `1.0` | How fast a long name scrolls across its box. |
 | `max_players` | [Integer](/docs/datapack/data-types/integer) | `-1` | How many players can hold this origin at once (see [Capping an origin](#capping-an-origin)). |
 | `upgrades` | [Array](/docs/datapack/data-types/array) of [upgrades](#upgrading-into-another-origin) | `[]` | Conditions that turn this origin into another one (see [Upgrading into another origin](#upgrading-into-another-origin)). |
+| `custom_gui` | [Identifier](/docs/datapack/data-types/identifier) or [Object](/docs/datapack/data-types/object) | _optional_ | The textures the choose and view screens use while this origin is shown (see [Custom GUIs](/docs/datapack/origins/custom-gui)). It wins over the layer's `custom_gui`. |
 | `tags` | [String](/docs/datapack/data-types/string) or [Array](/docs/datapack/data-types/array) of strings | `[]` | Free-form labels on the origin. [origins:origin_tag](/docs/datapack/origins/origin_tag) tests them, so a condition can name a group of origins instead of listing IDs. |
 
 ## Upgrading into another origin

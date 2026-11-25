@@ -26,7 +26,7 @@ It is registered as both an entity action and a bi-entity action. As a bi-entity
 | `pierce_entities` | [Boolean](/docs/datapack/data-types/boolean) | `pierce` | With `true`, the ray passes through entities, and `bientity_action` runs on every entity along the ray instead of only the nearest. |
 | `aim_at_target` | [Boolean](/docs/datapack/data-types/boolean) | `true` | Bi-entity form only. Aims the ray at the target entity instead of along the actor's look direction. |
 | `stop_at_target` | [Boolean](/docs/datapack/data-types/boolean) | `true` | Bi-entity form only. Limits the ray's length to the distance between the actor and the target. |
-| `particle` | [Particle Effect](/docs/datapack/data-types/particle-effect) | _optional_ | A particle to spawn at intervals along the ray. |
+| `particle` | [Particle Effect](/docs/datapack/data-types/particle-effect) | _optional_ | A particle to spawn at intervals along the ray. A [custom particle](/docs/datapack/data-types/custom-particle) with `"facing": "velocity"` points along the ray. |
 | `spacing` | [Float](/docs/datapack/data-types/float) or [Expression](/docs/datapack/data-types/expression) | `0.5` | The distance in blocks between particles along the ray. |
 | `entity_distance` | [Float](/docs/datapack/data-types/float) or [Expression](/docs/datapack/data-types/expression) | _optional_ | The maximum range for entities only. It overrides `distance` for entities, and with neither set the entity's entity reach is used. |
 | `block_distance` | [Float](/docs/datapack/data-types/float) or [Expression](/docs/datapack/data-types/expression) | _optional_ | The maximum range for blocks only. It overrides `distance` for blocks, and with neither set the entity's block reach is used. |

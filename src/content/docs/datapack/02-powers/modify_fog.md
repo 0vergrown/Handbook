@@ -93,3 +93,7 @@ Sight that closes in as air runs out:
 - This only changes the player's view on the client. Nothing the server knows about changes, so mob sight, spawning and render distance are unaffected.
 - Fog distances are in blocks and are not clamped to the render distance. A `v` larger than the render distance means no fog.
 - The fog is worked out once per client tick and eased between frames, so expressions here are evaluated 20 times a second, not every frame.
+- While a power sets a colour, the sky, sun, moon and stars aren't drawn, and the fog colour fills the background.
+
+> [!NOTE]
+> With an Iris or Oculus shader pack, the pack decides how fog looks. Apoli passes the power's values on through everything a pack can read: the `fogColor`, `fogStart` and `fogEnd` uniforms, and the colour Iris clears the sky to. Packs that use those follow the power. MakeUp Ultra Fast colours its horizon from `fogColor`, and Solas blends toward it once `v` brings the fog closer than the render distance. Packs that build their own overworld fog and sky, such as Complementary Reimagined, Photon and Bliss, ignore those values in the overworld.

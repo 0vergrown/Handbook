@@ -6,6 +6,9 @@
 		"change_resource",
 		"origins:change_resource"
 	],
+	"bientity actions/possess": [
+		"possession"
+	],
 	"bientity actions/raycast": [
 		"raycast_between"
 	],
@@ -62,7 +65,8 @@
 	"entity actions/inventory_action": [
 		"modify_inventory",
 		"replace_inventory",
-		"drop_inventory"
+		"drop_inventory",
+		"change_item_in_gui"
 	],
 	"entity actions/modify_accessory": [
 		"modify_trinket"
@@ -80,6 +84,9 @@
 	"entity actions/modify_stat": [
 		"change_stat",
 		"set_stat"
+	],
+	"entity actions/open_station": [
+		"open_gui"
 	],
 	"entity actions/print": [
 		"log",
@@ -149,6 +156,9 @@
 	"entity conditions/in_team": [
 		"team"
 	],
+	"entity conditions/inventory": [
+		"item_in_gui"
+	],
 	"entity conditions/key_pressed": [
 		"key_held",
 		"held_key"
@@ -169,9 +179,6 @@
 		"stats",
 		"status",
 		"statistic"
-	],
-	"entity conditions/voice_disabled": [
-		"voice_muted"
 	],
 	"item actions/holder_action": [
 		"holder"

@@ -28,6 +28,7 @@ Type ID: `apoli:custom_model_render`
 | `hidden_slots` | Array of Equipment Slot | _none_ | Hides this render whenever any listed slot is occupied. `["head"]` hides a custom hat model when a real helmet is worn. |
 | `hide_cape` | [Boolean](/docs/datapack/data-types/boolean) | `false` | Hides the holder's cape while the power is active. |
 | `show_first_person` | [Boolean](/docs/datapack/data-types/boolean) | `false` | Also draws on the holder's own arm in first person. In texture mode that is the overlay texture. In geometry mode it is the model's `right_arm` and `left_arm` bones (and everything nested under them), posed onto the vanilla first person arm. |
+| `visible_while_invisible` | [Boolean](/docs/datapack/data-types/boolean) | `false` in texture mode, `true` in geometry mode | Whether the render still shows while its entity is invisible, from the potion or from [apoli:invisibility](/docs/datapack/powers/invisibility). When `false`, viewers who can't see the entity don't see the render either, and viewers who can, such as spectators and teammates with `seeFriendlyInvisibles`, see it faded like the body. |
 
 ## Texture-mode fields (`mode: texture`)
 
@@ -275,9 +276,11 @@ The type ID `apoli:energy_swirl` loads as this power with the swirl already set 
 
 - Several active `custom_model_render` powers stack, and each is drawn. On a minion, one geometry power that isn't an overlay is enough to hide the base model, and the rest still draw.
 - Conditions on the power switch the whole render on and off as they change. Combine them with `hidden_slots` to hide it based on equipment.
+- On an invisible entity, texture-mode renders hide with the body and geometry stays, unless `visible_while_invisible` says otherwise. This holds on players, mobs, disguised players, clones and minions.
 - Geometry mode draws in first person with `show_first_person: true`, but only the arm bones, because first person only draws an arm. A bound arm bone is posed onto the vanilla arm, and an unbound one is drawn at it with its animated rotation. Geometry does draw in full wherever the game renders a whole player body, including the inventory preview and other entity preview screens, whatever camera mode you are in, and when your body is visible in first person (while sleeping, for instance).
 - The first person arm is drawn from the same bones as the third person model, so the vanilla arm underneath is still there. Hide it with [apoli:modify_model_parts](/docs/datapack/powers/modify_model_parts) if your model should replace it instead of sitting over it.
 - If `model_location` fails to load, the minion falls back to its normal model instead of turning invisible.
+- Translucent renders under a shader pack depend on the pack, the same as vanilla's translucent mobs. See [Render Type](/docs/datapack/data-types/render-type#with-shader-packs) for the pack setting to look for and how `alpha` is kept.
 - The Bedrock parser supports box UV and per-face UV (including both in one model, cube by cube), per-cube and per-bone `pivot` and `rotation`, `inflate`, `mirror` and bone parenting. Only `minecraft:geometry[0]` is read. `uv_rotation` (Bedrock format 1.21.0 and later) isn't supported, so a model using it logs a warning and draws that face unrotated.
 - A cube with a zero-size axis is a flat plane in Bedrock too, and both of its faces land on the same plane. Blockbench shows this as z-fighting and so does the game. Give the cube a small `inflate` or a thickness above zero if it flickers.
 
@@ -336,6 +339,36 @@ Clawed gauntlets you can also see on your own hands:
 ```
 
 The model's `right_arm` and `left_arm` bones sit on the vanilla arm pivots, so they follow the arm in third person and are drawn onto the first person hand as well.
+
+Glowing eyes that stay on while the player is invisible:
+
+```json
+{
+  "type": "apoli:custom_model_render",
+  "mode": "texture",
+  "render_as_overlay": true,
+  "render_type": "eyes",
+  "body_parts": "head",
+  "wide_texture_location": "example:textures/entity/glowing_eyes.png",
+  "visible_while_invisible": true
+}
+```
+
+When the player drinks a potion of invisibility, only the eyes are left hanging in the air.
+
+Horns that disappear along with the player:
+
+```json
+{
+  "type": "apoli:custom_model_render",
+  "mode": "geometry",
+  "model_location": "example:horns",
+  "texture_location": "example:textures/entity/horns.png",
+  "visible_while_invisible": false
+}
+```
+
+The horns hide whenever the player is invisible, and spectators see them as faintly as the rest of the body.
 
 ## On mobs
 

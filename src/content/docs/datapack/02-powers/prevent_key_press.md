@@ -15,7 +15,7 @@ Type ID: `apoli:prevent_key_press`
 | `keys` | [Array](/docs/datapack/data-types/array) of [Key](/docs/datapack/data-types/key) | _optional_ | The keys to block. Without it, every key is blocked. |
 | `scroll` | [Boolean](/docs/datapack/data-types/boolean) | `true` when `keys` is absent, otherwise `false` | Also blocks the mouse wheel, meaning hotbar scrolling and [`apoli:action_on_scroll_wheel`](/docs/datapack/powers/action_on_scroll_wheel). The wheel isn't a keybind, so it needs its own switch. |
 | `affect_forced` | [Boolean](/docs/datapack/data-types/boolean) | `false` | Also blocks keys that [`apoli:force_key_pressed`](/docs/datapack/entity-actions/force_key_pressed) is holding down. With `false`, a paralysed player can still be steered. |
-| `unpress` | [Boolean](/docs/datapack/data-types/boolean) | `true` | Releases every held key the moment the block starts, so a player who was already running doesn't keep sliding. |
+| `unpress` | [Boolean](/docs/datapack/data-types/boolean) | `true` | Releases the keys this power blocks the moment the block starts, so a player who was already running doesn't keep sliding. Keys it doesn't block are left alone. |
 
 Escape and the debug keys are never blocked, because the game doesn't read them through keybinds, so a blocked player can always open the pause menu.
 
@@ -30,6 +30,8 @@ The block applies to the keybind itself, so it reaches everything Apoli does wit
 - The server refuses a blocked key even if a client sends the press anyway, so a modified client can't get around it.
 
 Add a `condition` to the power and the block follows it. That is how a timed stun works, without granting or revoking anything.
+
+When the block ends, presses of a blocked key that queued up while it was on are dropped instead of all firing at once, and a key the player is still holding works again straight away. Keys outside the block are never touched, so blocking jump doesn't stop a player who is holding sneak.
 
 ## Examples
 

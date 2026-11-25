@@ -24,6 +24,13 @@ Picks how a texture is drawn onto the model: the blending, culling and lighting 
 
 On a [geometry mode model](/docs/datapack/powers/custom_model_render#geometry-mode-fields-mode-geometry), which stands on its own, `emissive` and `eyes` hide whatever is behind them like any solid model does, so water, stained glass and other see-through blocks behind a glowing model stay behind it instead of showing through. As an overlay on the entity's own model they don't block anything themselves, because the model underneath already does.
 
+## With shader packs
+
+A shader pack decides how translucent entities look, and it treats these models exactly like vanilla's translucent mobs, such as the outer layer of a slime. Some packs draw every entity opaque until you turn on their translucent entities option. In Bliss that option is called Translucent Entities, under Misc Settings, and it is off by default.
+
+> [!NOTE]
+> Several packs ignore opacity that comes from the tint, so with a shader pack in use Apoli bakes `alpha` below `1.0` into a copy of the texture for `translucent`, `translucent_cull` and `emissive` renders. That only works for textures loaded from a resource pack. A [live texture](/docs/datapack/powers/custom_model_render#live-textures) keeps the plain multiplier, so for those, put the opacity in the texture's own alpha channel.
+
 ## Example
 
 ```json

@@ -43,7 +43,8 @@ Type ID: `apoli:custom`
 | `emissive` | [Boolean](/docs/datapack/data-types/boolean) | `false` | Draws at full brightness, ignoring the light level at its position. |
 | `alpha_bleed` | [Boolean](/docs/datapack/data-types/boolean) | `false` | Fills the texture's colour in under its semi-transparent pixels when it loads, so a soft edge that lost its colour doesn't draw as a dark fringe. The PNG on disk isn't changed. |
 | `blend` | [String](/docs/datapack/data-types/string) | `translucent` | `translucent` for normal alpha blending, or `additive` for a glow that brightens whatever is behind it. |
-| `facing` | [String](/docs/datapack/data-types/string) | `camera` | `camera` turns the quad to face the viewer on every axis, and `vertical` keeps it upright and only turns it around Y. |
+| `facing` | [String](/docs/datapack/data-types/string) | `camera` | How the quad turns: `camera`, `vertical`, `horizontal` or `velocity`. See [Facing](#facing). |
+| `stretch` | [Float](/docs/datapack/data-types/float) or [Expression](/docs/datapack/data-types/expression) | `1.0` | Makes the quad this many times longer along the texture's height than it is wide, so `size` sets the width and `size * stretch` the length. It works with every `facing`, and a texture whose frames are taller than they are wide stays undistorted when `stretch` matches that ratio. |
 | `easing` | [Easing](/docs/datapack/data-types/easing) | `linear` | The curve used for the colour and size changes over the particle's life. |
 
 > [!NOTE]
@@ -132,6 +133,23 @@ Every leaf starts at its own angle and tumbles at its own rate, most of them slo
 }
 ```
 
+### Facing
+
+`facing` decides which way the quad points. The texture's top edge is the quad's "up", and `stretch` lengthens the quad along it.
+
+| Value | What the quad does |
+| --- | --- |
+| `camera` | Faces the viewer on every axis, like vanilla particles. `roll` spins it in the view. |
+| `vertical` | Stands upright and only turns around Y to face the viewer, like a flame or a spirit. `roll` spins it in its own plane. |
+| `horizontal` | Lies flat, like a ripple on water or a ring on the ground, and shows from above and below. Its top edge points the way the particle moves along the ground, or north while it stands still, and `roll` turns it around Y from there. |
+| `velocity` | Points its top edge the way the particle travels and turns around that line to face the viewer, so a long, thin texture becomes a streak. It keeps its last direction after it stops, and a particle that never moves falls back to `camera`. |
+
+`flat` also means `horizontal`, and `motion` also means `velocity`.
+
+Particles drawn along a line take the line's direction even though they don't move. That covers the `particle` of [`apoli:raycast`](/docs/datapack/entity-actions/raycast), so a `velocity` texture with a `stretch` and a `spacing` close to its length draws a continuous line along the ray instead of a row of dots.
+
+A client that runs an older Apoli draws `horizontal` and `velocity` particles as `camera` and ignores `stretch`, so a mixed server still works.
+
 ## Examples
 
 An ember that rises, cools from orange to red and shrinks away:
@@ -185,6 +203,60 @@ A four-frame spark burst on hit, spinning as it falls:
   }
 }
 ```
+
+A bolt that streaks forward from in front of the face, pointing the way it flies:
+
+```json
+{
+  "type": "apoli:spawn_particles",
+  "particle": {
+    "type": "apoli:custom",
+    "texture": "example:textures/particle/bolt.png",
+    "lifetime": 6,
+    "size": 0.15,
+    "stretch": 3.0,
+    "facing": "velocity",
+    "color": "#FFFFFF",
+    "end_color": "#4C9EFF00",
+    "friction": 1.0,
+    "physics": false,
+    "emissive": true,
+    "blend": "additive"
+  },
+  "count": 1,
+  "model_part": "head",
+  "space": "local",
+  "offset_y": 0.0,
+  "offset_z": 0.5,
+  "velocity_z": 2.5
+}
+```
+
+It travels 2.5 blocks a tick for 6 ticks along the way its owner looks, drawn as a quad three times longer than it is wide.
+
+A line of the same texture along a raycast, which joins into one beam:
+
+```json
+{
+  "type": "apoli:raycast",
+  "distance": 12,
+  "block": true,
+  "entity": false,
+  "particle": {
+    "type": "apoli:custom",
+    "texture": "example:textures/particle/bolt.png",
+    "lifetime": 5,
+    "size": 0.12,
+    "stretch": 3.0,
+    "facing": "velocity",
+    "emissive": true,
+    "physics": false
+  },
+  "spacing": 0.6
+}
+```
+
+Each quad is 0.72 blocks long and they start every 0.6 blocks, so they overlap a little and read as a single line pointing along the ray.
 
 > [!TIP]
 > `count` and `frequency` still belong to the power or action around the particle, not to the particle itself. One spawn call sends one packet however high `count` goes, so use a larger `count` instead of a shorter `frequency`.

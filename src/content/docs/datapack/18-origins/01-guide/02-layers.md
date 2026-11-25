@@ -43,6 +43,7 @@ Layers live in `data/<namespace>/origin_layers/`.
 | `random` | [Object](/docs/datapack/data-types/object) | _optional_ | The random roll settings (see [Randomised layers](#randomised-layers)). |
 | `randomiser` | [Object](/docs/datapack/data-types/object) | _optional_ | The settings for re-rolling over a life (see [Lifecycle and re-rolls](#lifecycle-and-re-rolls)). |
 | `max_players_per_origin` | [Integer](/docs/datapack/data-types/integer) | `0` | The default player cap for every origin in this layer (see [Capping a whole layer](#capping-a-whole-layer)). |
+| `custom_gui` | [Identifier](/docs/datapack/data-types/identifier) or [Object](/docs/datapack/data-types/object) | _optional_ | The textures the choose and view screens use for every origin in this layer that doesn't set its own (see [Custom GUIs](/docs/datapack/origins/custom-gui)). |
 | `replace` | [Boolean](/docs/datapack/data-types/boolean) | `false` | Discards lower-priority packs' versions of this layer instead of merging into them. |
 
 > [!NOTE]

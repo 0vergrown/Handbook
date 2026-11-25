@@ -15,6 +15,7 @@ Type ID: `apoli:add_velocity`
 | `x` | [Float](/docs/datapack/data-types/float) or [Expression](/docs/datapack/data-types/expression) | `0.0` | Velocity to add on the X axis. |
 | `y` | [Float](/docs/datapack/data-types/float) or [Expression](/docs/datapack/data-types/expression) | `0.0` | Velocity to add on the Y axis. |
 | `z` | [Float](/docs/datapack/data-types/float) or [Expression](/docs/datapack/data-types/expression) | `0.0` | Velocity to add on the Z axis. |
+| `vector` | [Vector](/docs/datapack/data-types/vector) | _optional_ | The whole velocity as one value, usually a [vector expression](/docs/datapack/data-types/expression#vectors). When present, it replaces `x`, `y` and `z`, and `space` still decides the frame it is read in. |
 | `space` | [Space](/docs/datapack/data-types/space) | `"world"` | How the direction of the velocity is worked out. |
 | `set` | [Boolean](/docs/datapack/data-types/boolean) | `false` | With `true`, the velocity replaces the entity's current velocity instead of adding to it. |
 
@@ -38,3 +39,13 @@ This adds upward velocity, launching the entity into the air.
 ```
 
 This launches the entity forward with a strength that follows its current health: 10 blocks per tick at full health (20 × 0.5), and less as it gets hurt. Expressions are evaluated against the entity the velocity is applied to. See [Expression](/docs/datapack/data-types/expression) for the variables.
+
+```json
+"entity_action": {
+    "type": "apoli:add_velocity",
+    "vector": "look * 2",
+    "set": true
+}
+```
+
+This replaces the entity's motion with a dash two blocks per tick in the direction it looks, up and down included.

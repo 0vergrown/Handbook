@@ -2,12 +2,15 @@
 title: "Inventory Action (Entity Action Type)"
 description: "Goes through the entity's inventory or a power inventory and does one operation on each matching slot: modify, replace or drop."
 navigation_title: "Inventory Action"
-aliases: ["modify_inventory", "replace_inventory", "drop_inventory"]
+aliases: ["modify_inventory", "replace_inventory", "drop_inventory", "change_item_in_gui"]
 ---
 
 Goes through the items in the entity's inventory or in an [apoli:inventory](/docs/datapack/powers/inventory) power, and does one operation on each matching slot. This one action covers Apace's `modify_inventory`, `replace_inventory` and `drop_inventory`, and the `operation` field picks which behaviour you get.
 
 Type ID: `apoli:inventory_action`
+
+> [!NOTE]
+> `apoli:change_item_in_gui` is also this action, with `inventory_type: power`, for changing the slots of an [apoli:gui](/docs/datapack/powers/gui) menu.
 
 > [!NOTE]
 > The three legacy IDs still work and select the matching operation: `apoli:modify_inventory` is `operation: modify`, `apoli:replace_inventory` is `operation: replace` and `apoli:drop_inventory` is `operation: drop`. Both the `apoli:` and `origins:` namespaces resolve, so data packs written for either load unchanged.
@@ -33,7 +36,7 @@ Type ID: `apoli:inventory_action`
 | `item_condition` | [Item Condition Type](/docs/datapack/item-conditions) | _optional_ | Only items that pass this condition are affected. |
 | `slot` | [Item Slot](/docs/datapack/data-types/item-slot) | _optional_ | Limits the action to one slot. |
 | `slots` | [Array](/docs/datapack/data-types/array) of [Item Slot](/docs/datapack/data-types/item-slot) | _optional_ | Limits the action to these slots. For a `power` inventory, use the `container.N` form (the raw slot index). |
-| `power` | [Identifier](/docs/datapack/data-types/identifier) | _optional_ | The [apoli:inventory](/docs/datapack/powers/inventory) power to go through when `inventory_type` is `"power"`. |
+| `power` | [Identifier](/docs/datapack/data-types/identifier) | _optional_ | The [apoli:inventory](/docs/datapack/powers/inventory) or [apoli:gui](/docs/datapack/powers/gui) power to go through when `inventory_type` is `"power"`. A GUI power can also be named by the `id` set on it. `gui` is another name for this field. |
 | `process_mode` | [Process Mode](/docs/datapack/data-types/process-mode) | `"stacks"` | How stacks count toward `limit`. Used by `modify`, while `replace` and `drop` always act once per stack. |
 | `limit` | [Integer](/docs/datapack/data-types/integer) | `0` | The most stacks (or items, in `items` mode) to affect. `0` or less means no limit. |
 | `item_action` | [Item Action Type](/docs/datapack/item-actions) | _optional_ | What `modify` does, so without it `modify` does nothing. For `replace` and `drop` it is an optional extra step. |

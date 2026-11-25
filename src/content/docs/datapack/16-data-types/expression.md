@@ -106,6 +106,89 @@ Constants: `pi` and `e`.
 > [!NOTE]
 > `[` only starts a random generator when the brackets contain one of the names above. After `enchantment`, `durability`, `attribute`, `nbt` or `data` it holds that function's arguments (see [Enchantment levels](#enchantment-levels), [Durability](#durability), [Attributes](#attributes) and [Reading NBT](#reading-nbt)). Everywhere else it indexes a table resource, so `example:table[Nat]` is a resource times a random natural, while `example:table[2]` is slot 2.
 
+## Vectors
+
+An expression can build and combine three-part vectors, such as a position, a velocity or a direction. The vector maths happens inside the expression: a field that takes a number accepts any expression that ends in a number, and a field that takes a [Vector](/docs/datapack/data-types/vector) also accepts the whole vector as one expression.
+
+### Making a vector
+
+| Form | Meaning |
+| --- | --- |
+| `vec(x, y, z)` | A vector from three numbers or expressions. `vec3` is an alias. |
+| `pos` | The entity's position, the same as `vec(x, y, z)`. `position` is an alias. |
+| `eye_pos` | The position of the entity's eyes. `eye_position` is an alias. |
+| `velocity` | The entity's current motion. `motion` is an alias. |
+| `look` | The direction the entity is looking, one block long. `facing` is an alias. |
+
+The `target_` and `actor_` prefixes work on these as on the plain variables (see [Actor and target](#actor-and-target)), so in a bi-entity action `target_pos - pos` points from the actor to the target.
+
+### Operators on vectors
+
+| Expression | Result |
+| --- | --- |
+| `a + b`, `a - b` | Adds or subtracts two vectors, part by part. |
+| `v * n`, `n * v` | Scales a vector by a number. |
+| `v / n` | Divides each part by a number. |
+| `a * b`, `a / b` | Multiplies or divides two vectors part by part, so `velocity * vec(1, 0, 1)` drops the vertical part. |
+| `-v` | Points the vector the other way. |
+| `v.x`, `v.y`, `v.z` | One part of the vector, as a number. |
+
+Adding a number to a vector, dividing a number by a vector, comparing vectors and raising a vector to a power are errors. The power fails to load, and the log says which part of the expression gave a vector where a number was needed, or the other way round.
+
+### Vector functions
+
+| Function | Result |
+| --- | --- |
+| `length(v)` | How long the vector is. `len` and `magnitude` are aliases. |
+| `length_sq(v)` | The length squared, which skips the square root. `length_squared` is an alias. |
+| `normalize(v)` | The same direction with a length of 1. A zero vector stays zero. `normalized` is an alias. |
+| `dot(a, b)` | The dot product, as a number. |
+| `cross(a, b)` | The cross product, as a vector. |
+| `distance(a, b)` | The distance between two points. `dist` is an alias. |
+| `distance_sq(a, b)` | The distance squared. `distance_squared` is an alias. |
+| `lerp(a, b, t)` | Moves from `a` toward `b` by `t`, part by part. |
+| `if(c, a, b)` | Picks vector `a` when `c` is not `0`, otherwise vector `b`. Both branches must be vectors. |
+
+The number functions that take one argument, such as `abs`, `floor`, `round` and `sqrt`, also accept a vector and apply to each part.
+
+### Random values in a vector
+
+A random value that a vector uses in more than one place is rolled once for the whole vector. In `look * rUni(1, 2)` every part is scaled by the same number, so the direction stays the same, and `normalize(vec(rUni(-1, 1), rUni(-1, 1), rUni(-1, 1)))` always comes out one block long. Separate random calls, such as the three inside that `vec(...)`, still roll separately.
+
+### Examples
+
+```json
+{
+  "type": "apoli:add_velocity",
+  "vector": "look * 1.5 + vec(0, 0.4, 0)"
+}
+```
+
+This launches the entity one and a half blocks per tick in the direction it faces, with a small lift so it leaves the ground.
+
+```json
+{
+  "type": "apoli:change_resource",
+  "resource": "my_pack:speed",
+  "operation": "set",
+  "change": "round(length(velocity * vec(1, 0, 1)) * 20)"
+}
+```
+
+This stores the entity's horizontal speed in blocks per second in a resource, ignoring falling and jumping.
+
+```json
+{
+  "type": "apoli:target_action",
+  "action": {
+    "type": "apoli:add_velocity",
+    "vector": "normalize(actor_pos - pos) * 0.8"
+  }
+}
+```
+
+As a bi-entity action, this pulls the target toward the actor at a fixed strength, whatever the distance between them.
+
 ## Bound variables
 
 Variables are resolved when the expression is compiled and read live from the entity each time it is evaluated. If there is no entity where the expression is evaluated (such as `chance` in a block action), entity variables read `0`.
@@ -124,6 +207,7 @@ Variables are resolved when the expression is compiled and read live from the en
 | `count` | How many entities matched, inside [apoli:area_of_effect](/docs/datapack/entity-actions/area_of_effect) and raycast hooks. How many blocks are in the group, inside [apoli:connected_blocks](/docs/datapack/block-actions/connected_blocks) and the modifiers of an [apoli:modify_break_speed](/docs/datapack/powers/modify_break_speed) with `connected_blocks`. `0` everywhere else. |
 | `index` | The zero-based iteration number, inside the per-entity hooks of `area_of_effect` and raycast and the `block_action` of `connected_blocks`. `0` everywhere else. |
 | `held_ticks` | How many ticks the key was held, inside the `entity_action_released` of [apoli:action_on_key_press](/docs/datapack/powers/action_on_key_press). `0` everywhere else. |
+| `slider` | The slider's value, inside the `action_on_slide` and `action_on_release` of a [GUI slider](/docs/datapack/data-types/gui-slider). `0` everywhere else. |
 | `power_count` | How many powers the entity holds. |
 | `health`, `max_health` | Current and maximum health. |
 | `absorption` | Absorption hearts. |
@@ -133,6 +217,8 @@ Variables are resolved when the expression is compiled and read live from the en
 | `x`, `y`, `z` | The entity's position. |
 | `yaw`, `pitch` | The head's rotation in degrees. |
 | `velocity_x`, `velocity_y`, `velocity_z` | The current motion vector. |
+| `eye_y` | The height of the entity's eyes, as a Y coordinate. |
+| `look_x`, `look_y`, `look_z` | The direction the entity is looking, as the parts of a vector one block long. |
 | `food` | The food level, from 0 to 20. Players only, otherwise `0`. |
 | `saturation` | The saturation level. Players only, otherwise `0`. |
 | `xp_level` | The experience level. Players only, otherwise `0`. |
@@ -344,7 +430,7 @@ So `attribute[minecraft:generic.armor]`, `attribute[minecraft:generic.movement_s
 
 Modifier IDs are written the way `/attribute` takes them on your version: `namespace:path` on 1.21.1 and a UUID on 1.20.1.
 
-An attribute ID that doesn't exist is a load error that names the expression, so a typo shows up in the log instead of reading `0` without a word. In a bi-entity context, `target_attribute[...]` and `actor_attribute[...]` read the target's and the actor's attributes, like the `target_` and `actor_` variables.
+An attribute ID that isn't registered at all, such as one from a mod that isn't installed, reads `0` for every query, and the power still loads. The log warns about it once when the power loads, so a typo doesn't go unnoticed. In a bi-entity context, `target_attribute[...]` and `actor_attribute[...]` read the target's and the actor's attributes, like the `target_` and `actor_` variables.
 
 > [!NOTE]
 > Expressions that run on the client, such as the channels of [apoli:model_color](/docs/datapack/powers/model_color), only see the attributes the game sends to clients, such as armor, max health and movement speed. Others read the entity type's default there.

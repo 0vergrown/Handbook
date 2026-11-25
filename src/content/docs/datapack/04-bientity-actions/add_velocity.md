@@ -15,6 +15,7 @@ Type ID: `apoli:add_velocity`
 | `x` | [Float](/docs/datapack/data-types/float) or [Expression](/docs/datapack/data-types/expression) | `0.0` | Velocity to add on the X axis. |
 | `y` | [Float](/docs/datapack/data-types/float) or [Expression](/docs/datapack/data-types/expression) | `0.0` | Velocity to add on the Y axis. |
 | `z` | [Float](/docs/datapack/data-types/float) or [Expression](/docs/datapack/data-types/expression) | `0.0` | Velocity to add on the Z axis. |
+| `vector` | [Vector](/docs/datapack/data-types/vector) | _optional_ | The whole velocity as one value, usually a [vector expression](/docs/datapack/data-types/expression#vectors) read against the actor. When present, it replaces `x`, `y` and `z` and is read in the same frame they would be, so add `"space": "world"` for an absolute direction such as `look`. |
 | `reference` | [String](/docs/datapack/data-types/string) | `"position"` | Whether the target's `"position"` or `"rotation"` is used to work out the velocity. Ignored when `space` is set. |
 | `space` | [Space](/docs/datapack/data-types/space) | _optional_ | Reads `x`, `y` and `z` in a fixed frame relative to the actor, instead of the frame that points from the actor to the target. `"world"` gives absolute axes, so the numbers you write are the velocity you get. |
 | `set` | [Boolean](/docs/datapack/data-types/boolean) | `false` | With `true`, the velocity replaces the target's current velocity instead of adding to it. |

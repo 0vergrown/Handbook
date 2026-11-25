@@ -81,7 +81,7 @@ Any tracked key press that isn't the expected next key breaks the run. That incl
 > [!NOTE]
 > Only the longest matching combo fires. If one sequence is a prefix of another, such as `A B` and `A B C`, finishing `A B` doesn't fire it while `A B C` can still be completed. It waits. As soon as the longer combo completes, the shorter one is cancelled. If the longer one breaks, or `timeout` ticks pass with no input, the shorter one fires after all.
 
-Positions are matched against rising edges, the tick a key goes from up to down. Those come straight from the client with no smoothing, so multi-taps keep their real timing. The `grace` on [`apoli:key_pressed`](/docs/datapack/entity-conditions/key_pressed) doesn't apply here, by design. A release that lasts a single tick isn't visible at all at 20 samples a second, so two presses need about a tenth of a second between them to count as two.
+Positions are matched against rising edges, the tick a key goes from up to down. Those come straight from the client with no smoothing, so multi-taps keep their real timing. The `grace` on [`apoli:key_pressed`](/docs/datapack/entity-conditions/key_pressed) doesn't apply here, by design. Every press counts, even when the key is let go and pressed again between two samples: the client reports the release in between, and the server keeps each press with the tick it arrived on, so a fast double tap is always two presses.
 
 - A success resets progress to zero, and matches never overlap themselves.
 - All of a player's key sequence powers are matched in one pass per tick, so they always settle conflicts between each other the same way.

@@ -95,6 +95,34 @@ const PAGE_KIND = {
 	'compat/11-pufferfishs-skills': {
 		power: ['Reward Type', null],
 		modify_resource: ['Reward Type', null]
+	},
+	'compat/24-spell-engine': {
+		action_on_spell_cast: ['Power Type', 'powers'],
+		action_on_spell_hit: ['Power Type', 'powers'],
+		action_when_hit_by_spell: ['Power Type', 'powers'],
+		prevent_spell_cast: ['Power Type', 'powers'],
+		bypass_spell_requirements: ['Power Type', 'powers'],
+		spells: ['Power Type', 'powers'],
+		cast_spell: ['Entity Action Type', 'entity actions'],
+		clear_spell_cooldown: ['Entity Action Type', 'entity actions'],
+		casting_spell: ['Entity Condition Type', 'entity conditions'],
+		spell_on_cooldown: ['Entity Condition Type', 'entity conditions'],
+		has_spell: ['Entity Condition Type', 'entity conditions'],
+		spell: ['Damage Condition Type', 'damage conditions']
+	},
+	'compat/25-guns': {
+		modify_gun_damage: ['Power Type', 'powers'],
+		modify_gun_damage_taken: ['Power Type', 'powers'],
+		modify_head_shot_damage: ['Power Type', 'powers'],
+		modify_gun_fire_rate: ['Power Type', 'powers'],
+		modify_gun_recoil: ['Power Type', 'powers'],
+		prevent_aim: ['Power Type', 'powers'],
+		prevent_gun_fire: ['Power Type', 'powers'],
+		action_on_gun_fire: ['Power Type', 'powers'],
+		action_on_gun_block_hit: ['Power Type', 'powers'],
+		aiming: ['Entity Condition Type', 'entity conditions'],
+		gun: ['Item Condition Type', 'item conditions'],
+		gun_damage: ['Damage Condition Type', 'damage conditions']
 	}
 };
 

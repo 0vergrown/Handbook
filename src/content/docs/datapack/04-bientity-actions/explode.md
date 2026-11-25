@@ -6,6 +6,8 @@ navigation_title: "Explode"
 
 Creates an explosion at the actor or at the target, with control over how it treats blocks. Damage and kill credit go to the actor. When the actor is a projectile, as it is in `bientity_action_on_hit` of [apoli:fire_projectile](/docs/datapack/powers/fire_projectile), they go to the entity that fired it.
 
+The action is only the blast: it breaks blocks, deals damage, knocks entities back and starts fires, but makes no sound and spawns no particles. Add the sound and smoke you want with [apoli:play_sound](/docs/datapack/entity-actions/play_sound) and [apoli:spawn_particles](/docs/datapack/entity-actions/spawn_particles), wrapped in [apoli:actor_action](/docs/datapack/bientity-actions/actor_action) or [apoli:target_action](/docs/datapack/bientity-actions/target_action) to pick where they happen.
+
 Type ID: `apoli:explode`
 
 > [!NOTE]
@@ -46,3 +48,36 @@ Each block in the blast is checked in this order:
 ```
 
 An explosion at the actor's position that breaks blocks.
+
+```json
+"bientity_action": {
+    "type": "apoli:and",
+    "actions": [
+        {
+            "type": "apoli:explode",
+            "power": 2,
+            "at_target": true,
+            "damage_self": false
+        },
+        {
+            "type": "apoli:target_action",
+            "action": {
+                "type": "apoli:play_sound",
+                "sound": "minecraft:entity.generic.explode",
+                "volume": 2.0
+            }
+        },
+        {
+            "type": "apoli:target_action",
+            "action": {
+                "type": "apoli:spawn_particles",
+                "particle": "minecraft:explosion",
+                "count": 6,
+                "spread": 1.0
+            }
+        }
+    ]
+}
+```
+
+The blast goes off at the target, with a quieter bang and a small cloud of explosion particles at the same spot.

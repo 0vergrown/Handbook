@@ -17,6 +17,8 @@ Type ID: `apoli:night_vision` (alias `apoli:toggle_night_vision`)
 
 If several night vision powers are active, the highest `strength` wins. They don't stack.
 
+Shader packs and lighting mods see the power the way they see the effect. Iris and Oculus pass its strength to shader packs through the `nightVision` uniform, Polytone's custom lightmaps brighten by it, and Chloride's True Darkness switches off while the strength is above `0`, as it does for the Night Vision effect.
+
 ## Examples
 
 Full darkvision at all times:

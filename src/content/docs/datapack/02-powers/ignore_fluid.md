@@ -22,6 +22,7 @@ The legacy `apoli:ignore_water` ID from Apace's Apoli resolves to `apoli:ignore_
 - Every fluid block the entity's body touches is tested on its own, so brushing the edge of a lake or the side of a lava pool is ignored as well as being in the middle of one. Fluid blocks that fail the condition still act normally, so ignoring `apoli:still` water lets currents carry you.
 - In an ignored fluid the entity walks along the bottom and falls under normal gravity. It doesn't swim, even while sprinting, and can't start swimming there.
 - Ignoring lava means lava can't hurt the entity or set it on fire. Fire from anything else still burns.
+- A trident with Riptide still launches while the entity stands in ignored water.
 - Only movement and contact are ignored. With its head in an ignored fluid the entity still runs out of air and still sees the fluid's fog. Add [apoli:fluid_vision](/docs/datapack/powers/fluid_vision) or water breathing for an origin that lives in water.
 
 ## Examples

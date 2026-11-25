@@ -6,6 +6,8 @@ navigation_title: "Explode"
 
 Creates an explosion of a given power at the block's position. The explosion is credited to the entity that ran the block action, such as the caster of an [apoli:raycast](/docs/datapack/entity-actions/raycast) or the shooter whose projectile ran it from `block_action_on_hit` in [apoli:fire_projectile](/docs/datapack/powers/fire_projectile), so a kill names them in the death message. A block action with no entity behind it gives no credit, and the death message names no killer.
 
+The action is only the blast: it breaks blocks, deals damage, knocks entities back and starts fires, but makes no sound and spawns no particles. Add particles with the block version of [apoli:spawn_particles](/docs/datapack/block-actions/spawn_particles), and a sound with [apoli:execute_command](/docs/datapack/block-actions/execute_command) running `/playsound` at the block.
+
 Type ID: `apoli:explode`
 
 > [!NOTE]
@@ -52,3 +54,26 @@ This creates an explosion at the block's position that neither damages the terra
 ```
 
 This creates an explosion at the block's position that only destroys blocks in the `#minecraft:impermeable` block tag (`data/minecraft/tags/blocks/impermeable.json`).
+
+```json
+"block_action": {
+    "type": "apoli:and",
+    "actions": [
+        {
+            "type": "apoli:explode",
+            "power": 2
+        },
+        {
+            "type": "apoli:spawn_particles",
+            "particle": "minecraft:explosion_emitter",
+            "anchor": "center"
+        },
+        {
+            "type": "apoli:execute_command",
+            "command": "playsound minecraft:entity.generic.explode block @a ~ ~ ~ 4 0.8"
+        }
+    ]
+}
+```
+
+The block bursts with one large explosion particle at its centre and the vanilla explosion sound.

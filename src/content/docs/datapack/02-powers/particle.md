@@ -85,7 +85,7 @@ The anchor follows the pose the entity is in (walking and attack swings, crouchi
 
 Each player's game places the particles on the part where it draws that part for them, at the moment they arrive, so the anchor follows a `modify_model_parts` keyframe animation frame by frame instead of lagging behind or jumping ahead of it. Poses that other mods put on the player model, such as a Better Combat swing, an Iron's Spells casting pose or anything built on playerAnimator, are followed too while the particles keep coming. The first burst for an entity sits where Minecraft and Apoli alone pose the part.
 
-With `visible_in_first_person`, a holder in first person sees particles anchored to an arm or hand at the hand on their own screen: the bare hand, or where the held item is gripped. Everyone else sees them on the body.
+With `visible_in_first_person`, a holder in first person sees particles anchored to an arm or hand at the hand on their own screen: the bare hand as it is drawn, posed by any animation or model part edit, or where the held item is gripped. Everyone else sees them on the body.
 
 ```json
 {

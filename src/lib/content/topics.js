@@ -35,6 +35,9 @@ export const SECTION_TITLES = {
 	woodwalkers: 'WoodWalkers',
 	kubejs: 'KubeJS',
 	'performance-mods': 'Performance Mods',
+	'fast-workbench': 'FastWorkbench and FastSuite',
+	appleskin: 'AppleSkin',
+	'spell-engine': 'Spell Engine',
 	'advancement-triggers': 'Advancement Triggers'
 };
 
@@ -84,5 +87,9 @@ export const SECTION_DESCRIPTIONS = {
 	'compat/youre-in-grave-danger': "Power inventories and grave inscriptions with You're in Grave Danger.",
 	'compat/gravestones': "Power inventories and grave inscriptions with Pneumono's Gravestones.",
 	'compat/gravestone-mod': 'Power inventories and grave inscriptions with the GraveStone Mod.',
-	'compat/create': "Create's diving gear with the breathing and swimming powers, and its goggle overlay as a power."
+	'compat/create': "Create's diving gear with the breathing and swimming powers, and its goggle overlay as a power.",
+	'compat/fast-workbench': 'Crafting powers and power-gated recipes through FastWorkbench and FastSuite.',
+	'compat/appleskin': 'Food values from apoli:modify_food in AppleSkin tooltips and the hunger preview.',
+	'compat/spell-engine': 'Powers, actions and conditions for Spell Engine spells, and Apoli inside spell files.',
+	'compat/guns': "Gun damage, headshots, aiming, fire rate and recoil for Vic's Point Blank and TACZ."
 };

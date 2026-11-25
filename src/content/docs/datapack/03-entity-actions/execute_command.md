@@ -37,6 +37,8 @@ This runs a `/tellraw` command that prints a green "Hello world!" message to all
 | `resources` | Resource map | _optional_ | Resource values read live off the entity the command runs as. See [Resources in a command](#resources-in-a-command). |
 | `values` | NBT Compound | _optional_ | Inline values. They are applied last, so they win when a key clashes. |
 
+Inside the `action_on_slide` and `action_on_release` of a [GUI slider](/docs/datapack/data-types/gui-slider), `$(slider)` holds the slider's value, with or without an `arguments` object.
+
 Values are written out the way a function macro writes them: strings bare, numbers as numbers, and compounds and lists as SNBT. If a `$(key)` in the command has no matching value, the command is skipped instead of running malformed, and Apoli logs one line naming the missing key, so a typo or an absent resource doesn't fail silently.
 
 ## Resources in a command

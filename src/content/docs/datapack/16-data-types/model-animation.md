@@ -17,13 +17,25 @@ An [Object](/docs/datapack/data-types/object) or [Array](/docs/datapack/data-typ
 | `name` | [String](/docs/datapack/data-types/string) | _first in file_ | Which animation inside the file to play, such as `animation.wings.flap`. A Blockbench animation file usually holds several. |
 | `condition` | [Entity Condition Type](/docs/datapack/entity-conditions) | _none_ | Only plays this entry when the holder passes this condition. |
 | `speed` | [Float](/docs/datapack/data-types/float) | `1.0` | The playback rate. `2.0` is twice as fast and `0.5` half as fast. |
-| `loop` | [Boolean](/docs/datapack/data-types/boolean) or String | _from the file_ | Overrides the animation's own loop setting. `true` loops forever, `false` plays once and then applies nothing, and `"hold_on_last_frame"` plays once and freezes on the final keyframe. Left out, the clip's own setting is used. |
+| `loop` | [Boolean](/docs/datapack/data-types/boolean) or String | _from the file_ | Overrides the animation's own loop setting. `true` loops for as long as the entry is chosen, `false` plays once each time the entry is chosen, and `"hold_on_last_frame"` plays once and freezes on the final keyframe while the entry stays chosen. Left out, the clip's own setting is used. See [Restarting and finishing](#restarting-and-finishing). |
 
 > [!IMPORTANT]
-> A one-shot clip with a condition needs `hold_on_last_frame`. An entry with a condition restarts every time it becomes the selected entry, which is what you want for a swing or a wind-up. But once a `false` (Play Once) clip reaches its end it applies nothing, so a blocking pose snaps back to the bind pose while the condition is still true. `"loop": "hold_on_last_frame"` keeps the last frame for as long as the entry stays selected.
+> A pose that should stay up for as long as its condition holds needs `hold_on_last_frame`. A `false` (Play Once) clip that reaches its end while its entry is still chosen applies nothing, so a blocking pose snaps back to the bind pose while the condition is still true. `"loop": "hold_on_last_frame"` keeps the last frame for as long as the entry stays chosen.
 
 > [!NOTE]
 > One bad entry doesn't take the rest down with it. If an entry fails to load, for example because of a mistyped condition type, Apoli logs that entry and keeps every other one, so your unconditional fallback still plays.
+
+## Restarting and finishing
+
+The entry that plays is the chosen one, the first entry from the top whose `condition` passes. A clip starts again from its first frame every time its entry is chosen after a stretch of not being chosen: its condition stopped passing, another entry took over, or the power itself was off.
+
+| `loop` | While the entry stays chosen | When the entry stops being chosen |
+| --- | --- | --- |
+| `true` | Loops. | Stops at once. |
+| `"hold_on_last_frame"` | Plays once, then holds the last frame. | Stops at once. |
+| `false` | Plays once, then applies nothing until the entry is chosen again. | Plays on to its last frame first, unless an entry above it is chosen. Entries below it wait until it ends. |
+
+The last row means a one-shot clip can be triggered by a short pulse. A key press that starts a ten tick cooldown, with an entry that plays while the cooldown is running, plays the whole clip on every press even when the clip is longer than the cooldown.
 
 ## Interpolation
 
@@ -76,7 +88,7 @@ Three states, picked top to bottom: flapping while gliding, a slower glide while
 ```
 
 > [!NOTE]
-> Playback time restarts whenever the selected entry changes, so a `loop: false` entry replays every time its condition turns back on.
+> A `loop: false` entry replays from the start every time its condition turns back on, and a clip that is still finishing restarts if its own condition passes again.
 
 > [!TIP]
 > If nothing ever moves, check that the clip has keyframes over time. A channel written as a bare value, such as `"rotation": [-12.5, 0, -5]`, is a single keyframe at time zero, so the clip is a fixed pose and can never move, whatever `loop` says. Blockbench writes that form whenever a bone only has a keyframe at 0:00. A clip that moves looks like `"rotation": {"0.0": [...], "0.5": [...]}`. Apoli applies the pose and logs a warning naming the clip.
