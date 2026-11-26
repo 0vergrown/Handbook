@@ -47,24 +47,55 @@ The JSON in a parameter is parsed once and reused. If it doesn't parse, the pred
   "school": "spell_power:frost",
   "type": "ACTIVE",
   "range": 6,
-  "active": { "cast": { "duration": 0 } },
-  "target": { "type": "AREA", "area": { "angle_degrees": 360 } },
-  "deliver": { "type": "DIRECT" },
+  "active": {
+    "cast": {
+      "duration": 0
+    }
+  },
+  "target": {
+    "type": "AREA",
+    "area": {
+      "angle_degrees": 360
+    }
+  },
+  "deliver": {
+    "type": "DIRECT"
+  },
   "impacts": [
-    { "action": { "type": "DAMAGE", "damage": { "spell_power_coefficient": 0.8 } } },
+    {
+      "action": {
+        "type": "DAMAGE",
+        "damage": {
+          "spell_power_coefficient": 0.8
+        }
+      }
+    },
     {
       "target_modifiers": [
         {
           "execute": "DENY",
           "conditions": [
-            { "entity_predicate_id": "apoli:condition", "entity_predicate_param": "{\"type\": \"apoli:on_fire\"}" }
+            {
+              "entity_predicate_id": "apoli:condition",
+              "entity_predicate_param": "{\"type\": \"apoli:on_fire\"}"
+            }
           ]
         }
       ],
-      "action": { "type": "CUSTOM", "custom": { "handler": "my_pack:freeze", "intent": "HARMFUL" } }
+      "action": {
+        "type": "CUSTOM",
+        "custom": {
+          "handler": "my_pack:freeze",
+          "intent": "HARMFUL"
+        }
+      }
     }
   ],
-  "cost": { "cooldown": { "duration": 8 } }
+  "cost": {
+    "cooldown": {
+      "duration": 8
+    }
+  }
 }
 ```
 
@@ -80,8 +111,18 @@ Spell Engine runs a `CUSTOM` impact by looking up its `handler` ID. Every [apoli
   "entity_action": {
     "type": "apoli:and",
     "actions": [
-      { "type": "apoli:apply_effect", "effect": { "effect": "minecraft:slowness", "duration": 100, "amplifier": 3 } },
-      { "type": "apoli:play_sound", "sound": "minecraft:block.glass.break" }
+      {
+        "type": "apoli:apply_effect",
+        "effect": {
+          "effect": "minecraft:slowness",
+          "duration": 100,
+          "amplifier": 3
+        }
+      },
+      {
+        "type": "apoli:play_sound",
+        "sound": "minecraft:block.glass.break"
+      }
     ]
   }
 }
