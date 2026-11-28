@@ -17,6 +17,8 @@ Type ID: `apoli:prevent_block_selection`
 > [!NOTE]
 > The power empties the block's outline shape for that player. Picking raycasts test the outline, so they carry on to whatever is behind the block. The collision shape is untouched, so the block is still solid. To walk through blocks, use [apoli:phasing](/docs/datapack/powers/phasing).
 
+Raycasts that Apoli runs still see the block. An [apoli:raycast](/docs/datapack/entity-actions/raycast) action, the [raycast entity condition](/docs/datapack/entity-conditions/raycast), the [raycast bi-entity condition](/docs/datapack/bientity-conditions/raycast) and [apoli:can_see](/docs/datapack/bientity-conditions/can_see) hit it with every `shape_type`, even when the player they run on has this power. A wand can lock the crosshair this way and still aim spells at doors and walls.
+
 ## Examples
 
 ```json

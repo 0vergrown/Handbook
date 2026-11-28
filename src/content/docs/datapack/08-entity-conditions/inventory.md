@@ -7,6 +7,8 @@ aliases: ["item_in_gui"]
 
 Counts the items in the entity's inventory, an [inventory power](/docs/datapack/powers/inventory)'s container, a [GUI power](/docs/datapack/powers/gui)'s slots, or a mix, that pass an item condition, and compares the count with a number.
 
+For an entity that isn't a player, its inventory is its equipment (both hands and the armour slots) plus the items it carries if it is a mob that carries any, such as a villager, an allay or a piglin. Named slots such as `weapon.mainhand` or `horse.saddle` read the same slots the `/item` command does, the same as in [apoli:inventory_action](/docs/datapack/entity-actions/inventory_action#entities-that-arent-players).
+
 Type ID: `apoli:inventory` (also `apoli:item_in_gui`)
 
 `apoli:item_in_gui` is this condition with `inventory_types` set to `"power"`, written for [apoli:gui](/docs/datapack/powers/gui) menus.
@@ -56,3 +58,18 @@ This checks whether 10 or more slots of the entity's inventory hold any item.
 ```
 
 This checks whether the entity has 15 or fewer items from the `#minecraft:flowers` item tag (`data/minecraft/tags/items/flowers.json`) in its inventory.
+
+```json
+"condition": {
+    "type": "apoli:inventory",
+    "slot": "weapon.mainhand",
+    "item_condition": {
+        "type": "apoli:ingredient",
+        "ingredient": {
+            "item": "minecraft:iron_sword"
+        }
+    }
+}
+```
+
+This passes while the entity, a player or a mob, holds an iron sword in its main hand.

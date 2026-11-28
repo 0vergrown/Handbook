@@ -5,7 +5,7 @@ navigation_title: "Inventory Action"
 aliases: ["modify_inventory", "replace_inventory", "drop_inventory", "change_item_in_gui"]
 ---
 
-Goes through the items in the entity's inventory or in an [apoli:inventory](/docs/datapack/powers/inventory) power, and does one operation on each matching slot. This one action covers Apace's `modify_inventory`, `replace_inventory` and `drop_inventory`, and the `operation` field picks which behaviour you get.
+Goes through the items in the entity's inventory or in an [apoli:inventory](/docs/datapack/powers/inventory) power, and does one operation on each matching slot. This one action covers Apace's `modify_inventory`, `replace_inventory` and `drop_inventory`, and the `operation` field picks which behaviour you get. It works on players and on every other living entity (see [Entities that aren't players](#entities-that-arent-players)).
 
 Type ID: `apoli:inventory_action`
 
@@ -45,6 +45,12 @@ Type ID: `apoli:inventory_action`
 | `throw_randomly` | [Boolean](/docs/datapack/data-types/boolean) | `false` | For `drop` only: scatters items in random directions, the way a death drop does. |
 | `retain_ownership` | [Boolean](/docs/datapack/data-types/boolean) | `true` | For `drop` only: keeps the dropping entity as the item's thrower. |
 | `amount` | [Integer](/docs/datapack/data-types/integer) | _optional_ | For `drop` only: splits this many off each matching stack instead of dropping the whole stack. |
+
+## Entities that aren't players
+
+On a mob, or any living entity that isn't a player, the inventory is its equipment: the main hand, the off hand and the four armour slots, plus the body armour slot on 1.21.1. Mobs that carry items of their own, such as villagers, allays and piglins, add those slots after the equipment.
+
+With `slot` or `slots`, any slot the entity has can be named, the same way the `/item` command names them: `weapon.mainhand`, `armor.head`, `horse.saddle`, `horse.0` or `villager.3`. A slot the entity doesn't have is skipped. `drop` puts the items on the ground at the entity's feet, and `throw_randomly` and `retain_ownership` only change how a player drops them.
 
 ## Examples
 
@@ -98,3 +104,16 @@ An example with a legacy ID, which drops the first three hotbar slots. It resolv
 ```
 
 This goes through the stored container of the `example:extra_inventory` [inventory power](/docs/datapack/powers/inventory) and consumes one of each item. Power inventory slots are addressed as `container.N`, such as `"slots": ["container.0", "container.1"]`, and this only runs on the server.
+
+```json
+"bientity_action": {
+    "type": "apoli:target_action",
+    "action": {
+        "type": "apoli:inventory_action",
+        "operation": "drop",
+        "slot": "weapon.mainhand"
+    }
+}
+```
+
+This knocks the weapon out of the target's main hand, whether the target is a player or a mob, and drops it on the ground.

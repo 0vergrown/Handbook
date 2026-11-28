@@ -117,6 +117,50 @@ Nesting is fine. A body part bone animates from the player whether it sits at th
 > [!WARNING]
 > A body part bone always animates in the player's frame, so it is lifted out of any parent group when the model loads. If that parent group has a rotation of its own in Blockbench, the rotation stops applying to that bone, and the load log names the bone and the group when this happens. Rotate the bone itself, or give the group a name that isn't a body part so it stays a plain group.
 
+### Texture meshes
+
+Blockbench's Texture Mesh element (Add Texture Mesh in a Bedrock project) draws as part of the model. A texture mesh turns a flat sprite into a solid one pixel thick shape, the way Minecraft builds held item models: every pixel becomes part of a slab, and the edges of opaque pixels get side faces painted in that pixel's colour. It suits blades, leaves, feathers, wings and anything else that reads better as a painted silhouette than as boxes.
+
+The mesh is cut from the texture the model is drawn with, which is what Blockbench's preview shows too. Blockbench always previews a texture mesh with the project's main texture, whatever its Texture Name field says, and Apoli does the same with `texture_location`. The Texture Name is ignored.
+
+```json title="assets/example/geo/sword.geo.json"
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.sword",
+        "texture_width": 16,
+        "texture_height": 16
+      },
+      "bones": [
+        {
+          "name": "right_arm",
+          "pivot": [-5, 22, 0],
+          "texture_meshes": [
+            {
+              "texture": "sword",
+              "position": [-4, 8, -6],
+              "rotation": [90, 0, 0]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+That model hangs a sword sprite on the `right_arm` bone, so it swings with the player's arm. Export the model from Blockbench rather than writing it by hand, since `position`, `rotation`, `local_pivot` and `scale` are stored in Blockbench's own Bedrock convention.
+
+A pixel takes part in the shape when its alpha is above 140 out of 255, the same cut Blockbench uses. Fainter pixels still draw on the two flat faces but get no side faces. The mesh is built once per model and texture, the first time it is drawn, and kept until resources reload.
+
+> [!NOTE]
+> The mesh needs a texture Apoli can read pixels from, such as a texture in a resource pack. With the `entity` live keyword that works, since mob textures are resources. A skin downloaded from the skin server can't be read, so with the `player` keyword the mesh is left out on players who have one, and the log says so once per skin. The default skins are resources and work.
+
+> [!WARNING]
+> A texture mesh draws a face for every run of pixels, so a large texture makes a heavy mesh. A sprite of 16 to 64 pixels across is cheap. A texture mesh that would need more than 65,536 faces is left out with a line in the log. Give a mesh its own small texture instead of cutting it from a big entity sheet, where every UV island would be extruded with it.
+
 ### Animations
 
 Blockbench exports animations as a `.animation.json` next to your model. Drop it at `assets/<namespace>/animations/<path>.animation.json` and name it in `animations`:
@@ -281,7 +325,7 @@ The type ID `apoli:energy_swirl` loads as this power with the swirl already set 
 - The first person arm is drawn from the same bones as the third person model, so the vanilla arm underneath is still there. Hide it with [apoli:modify_model_parts](/docs/datapack/powers/modify_model_parts) if your model should replace it instead of sitting over it.
 - If `model_location` fails to load, the minion falls back to its normal model instead of turning invisible.
 - Translucent renders under a shader pack depend on the pack, the same as vanilla's translucent mobs. See [Render Type](/docs/datapack/data-types/render-type#with-shader-packs) for the pack setting to look for and how `alpha` is kept.
-- The Bedrock parser supports box UV and per-face UV (including both in one model, cube by cube), per-cube and per-bone `pivot` and `rotation`, `inflate`, `mirror` and bone parenting. Only `minecraft:geometry[0]` is read. `uv_rotation` (Bedrock format 1.21.0 and later) isn't supported, so a model using it logs a warning and draws that face unrotated.
+- The Bedrock parser supports box UV and per-face UV (including both in one model, cube by cube), per-cube and per-bone `pivot` and `rotation`, `inflate`, `mirror`, bone parenting and [texture meshes](#texture-meshes). Only `minecraft:geometry[0]` is read. `uv_rotation` (Bedrock format 1.21.0 and later) isn't supported, so a model using it logs a warning and draws that face unrotated.
 - A cube with a zero-size axis is a flat plane in Bedrock too, and both of its faces land on the same plane. Blockbench shows this as z-fighting and so does the game. Give the cube a small `inflate` or a thickness above zero if it flickers.
 
 ## Examples
