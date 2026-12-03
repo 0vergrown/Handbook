@@ -41,7 +41,7 @@ Powers go in `data/<namespace>/powers/`, and the file's path gives the power its
 {
   "name": "Strong Swimmer",
   "description": "You move faster through water.",
-  "type": "apoli:swim_speed",
+  "type": "apoli:modify_swim_speed",
   "modifier": {
     "operation": "multiply_total_multiplicative",
     "value": 0.5
