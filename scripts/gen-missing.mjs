@@ -203,7 +203,7 @@ const TYPE_LABEL = {
 	'meta conditions': 'Meta Condition Type'
 };
 
-const ACRONYMS = { nbt: 'NBT', xp: 'XP', hud: 'HUD', json: 'JSON', npc: 'NPC', id: 'ID', ai: 'AI' };
+const ACRONYMS = { nbt: 'NBT', xp: 'XP', hud: 'HUD', json: 'JSON', npc: 'NPC', id: 'ID', ai: 'AI', gui: 'GUI', fps: 'FPS', ram: 'RAM' };
 
 const prettyName = (id) =>
 	id

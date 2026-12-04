@@ -20,6 +20,7 @@ This is [apoli:teleport_to](/docs/datapack/bientity-actions/teleport_to) with `s
 | `landing_block_condition` | [Block Condition Type](/docs/datapack/block-conditions) | _optional_ | The swap only happens when the block below the actor's destination passes this condition. |
 | `landing_condition` | [Entity Condition Type](/docs/datapack/entity-conditions) | _optional_ | The swap only happens when the actor would pass this condition at the destination. |
 | `loaded_chunks_only` | [Boolean](/docs/datapack/data-types/boolean) | `true` | Whether the swap is refused when the destination chunk isn't loaded. |
+| `before_action` | [Bi-entity Action Type](/docs/datapack/bientity-actions) | _optional_ | Runs with the same pair right before the actor moves, once every check has passed. [apoli:prevent_teleport](/docs/datapack/powers/prevent_teleport) is checked on the actor before it runs, so a refused teleport runs `fail_action` without it. If the action removes the actor, nothing else happens. |
 | `success_action` | [Bi-entity Action Type](/docs/datapack/bientity-actions) | _optional_ | Runs with the same pair once both have arrived. |
 | `fail_action` | [Bi-entity Action Type](/docs/datapack/bientity-actions) | _optional_ | Runs when the swap is refused. |
 

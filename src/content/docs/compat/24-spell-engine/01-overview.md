@@ -17,11 +17,14 @@ These types are registration-gated: they only exist when Spell Engine is loaded.
 | [`apoli:prevent_spell_cast`](/docs/compat/spell-engine/prevent_spell_cast) | Power | Stops the holder from casting spells. |
 | [`apoli:bypass_spell_requirements`](/docs/compat/spell-engine/bypass_spell_requirements) | Power | Lets the holder cast while a spell is on cooldown or without its item cost. |
 | [`apoli:spells`](/docs/compat/spell-engine/spells) | Power | Gives the holder spells for as long as the power is active. |
+| [`apoli:modify_spell`](/docs/compat/spell-engine/modify_spell) | Power | Changes the cast time, cooldown and range of the holder's spells. |
 | [`apoli:cast_spell`](/docs/compat/spell-engine/cast_spell) | Entity action | Casts a spell from the entity. |
+| [`apoli:cast_spell`](/docs/compat/spell-engine/cast_spell_bientity) | Bi-entity action | Casts a spell from the actor at the target. |
 | [`apoli:clear_spell_cooldown`](/docs/compat/spell-engine/clear_spell_cooldown) | Entity action | Ends spell cooldowns. |
 | [`apoli:casting_spell`](/docs/compat/spell-engine/casting_spell) | Entity condition | Checks whether the entity is casting a spell. |
 | [`apoli:spell_on_cooldown`](/docs/compat/spell-engine/spell_on_cooldown) | Entity condition | Checks whether a spell is on cooldown. |
 | [`apoli:has_spell`](/docs/compat/spell-engine/has_spell) | Entity condition | Checks whether the entity can use a spell right now. |
+| [`apoli:has_spell`](/docs/compat/spell-engine/has_spell_item) | Item condition | Checks whether an item carries a spell. |
 | [`apoli:spell`](/docs/compat/spell-engine/spell) | Damage condition | Checks whether damage came from a spell. |
 
 Spell power is a set of attributes, such as `spell_power:fire`, so [apoli:attribute](/docs/datapack/powers/attribute) changes it and the [attribute condition](/docs/datapack/entity-conditions/attribute) reads it with no extra types. Spell damage goes through the normal damage system too, so [apoli:modify_damage_dealt](/docs/datapack/powers/modify_damage_dealt) and [apoli:modify_damage_taken](/docs/datapack/powers/modify_damage_taken) with the [apoli:spell](/docs/compat/spell-engine/spell) damage condition change it.

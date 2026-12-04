@@ -15,6 +15,7 @@ Type ID: `apoli:teleport_to_location`
 | `id` | [String](/docs/datapack/data-types/string) | _required_ | The name the position was saved under. |
 | `keep_rotation` | [Boolean](/docs/datapack/data-types/boolean) | `false` | Whether the entity keeps facing the way it is now instead of using the saved rotation. |
 | `clear` | [Boolean](/docs/datapack/data-types/boolean) | `false` | Whether the saved position is forgotten once it has been used, for a recall that only works once. |
+| `before_action` | [Entity Action Type](/docs/datapack/entity-actions) | _optional_ | Runs on the entity right before it moves, once every check has passed. [apoli:prevent_teleport](/docs/datapack/powers/prevent_teleport) is checked before it runs, so a refused teleport runs `fail_action` without it. If the action removes the entity, nothing else happens. |
 | `success_action` | [Entity Action Type](/docs/datapack/entity-actions) | _optional_ | Runs on the entity once it has arrived. |
 | `fail_action` | [Entity Action Type](/docs/datapack/entity-actions) | _optional_ | Runs on the entity when nothing is saved under that name, when the saved dimension no longer exists, or when [apoli:prevent_teleport](/docs/datapack/powers/prevent_teleport) refuses the move. |
 

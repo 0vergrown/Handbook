@@ -16,6 +16,7 @@ Type ID: `apoli:action_on_gun_block_hit`
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
 | `gun` | [Identifier](/docs/datapack/data-types/identifier) or [Array](/docs/datapack/data-types/array) of Identifiers | _optional_ | Guns to match. For Point Blank this is the gun's item ID, such as `pointblank:glock17`, and for TACZ the gun ID from its gun pack, such as `tacz:ak47`. Without it, every gun matches. |
+| `gun_type` | [String](/docs/datapack/data-types/string) or [Array](/docs/datapack/data-types/array) of Strings | _optional_ | Gun types to match: `pistol` or `rifle` for Point Blank, and the type from the gun pack for TACZ, such as `pistol`, `rifle` or `sniper`. Without it, every type matches. |
 | `block_action` | [Block Action Type](/docs/datapack/block-actions) | _optional_ | Runs on the block that was hit. |
 | `entity_action` | [Entity Action Type](/docs/datapack/entity-actions) | _optional_ | Runs on the holder. |
 | `block_condition` | [Block Condition Type](/docs/datapack/block-conditions) | _optional_ | The block must pass this for the actions to run. |

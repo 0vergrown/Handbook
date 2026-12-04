@@ -55,4 +55,5 @@ Pair it with [`apoli:if_else`](/docs/datapack/meta-actions/if_else) to scale a v
 ```
 
 > [!TIP]
+>
 > [Expressions](/docs/datapack/data-types/expression) also have a `difficulty` variable, which reads `0` for peaceful up to `3` for hard, so `"amount": "1 + difficulty"` scales without a branch at all.

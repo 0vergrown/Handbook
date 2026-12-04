@@ -17,6 +17,7 @@ Type ID: `apoli:prevent_spell_cast`
 | --- | --- | --- | --- |
 | `spell` | [Identifier](/docs/datapack/data-types/identifier) or [Array](/docs/datapack/data-types/array) of Identifiers | _optional_ | Spell IDs to match. Put `#` in front of an ID to name a spell tag. Without it, every spell matches. |
 | `school` | [Identifier](/docs/datapack/data-types/identifier) or [Array](/docs/datapack/data-types/array) of Identifiers | _optional_ | Spell schools to match, such as `spell_power:fire`. Without it, every school matches. |
+| `message` | [Text Component](/docs/datapack/data-types/text-component) | _optional_ | Shown above the hotbar when a cast is blocked. Without it, nothing is shown. |
 
 ## Examples
 
@@ -37,3 +38,13 @@ The holder can't cast any spell while underwater.
 ```
 
 The holder can never cast soul or arcane spells, whatever item they hold.
+
+```json
+{
+  "type": "apoli:prevent_spell_cast",
+  "condition": { "type": "apoli:status_effect", "effect": "minecraft:weakness" },
+  "message": { "text": "You're too weak to cast.", "color": "gray" }
+}
+```
+
+While the holder has Weakness, casting is blocked and the message shows above the hotbar.

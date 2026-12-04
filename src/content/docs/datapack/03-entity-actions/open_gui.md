@@ -1,7 +1,7 @@
 ---
-title: "Open Gui (Entity Action Type)"
+title: "Open GUI (Entity Action Type)"
 description: "Opens the menu of one of the entity's apoli:gui powers."
-navigation_title: "Open Gui"
+navigation_title: "Open GUI"
 ---
 
 Opens the menu of one of the player's [apoli:gui](/docs/datapack/powers/gui) powers.

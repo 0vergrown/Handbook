@@ -13,7 +13,7 @@ Type ID: `apoli:custom_model_render`
 > `apoli:entity_texture_overlay` isn't a registered type. Rename it to `apoli:custom_model_render` in any JSON that still uses it. The `mode: texture` fields below are direct equivalents of its fields, except that there is no `layers` field, so use one power per layer.
 
 > [!NOTE]
-> This is a client-side rendering power. Both modes work on every living entity that holds the power (players, mobs, armor stands and the minions summoned by [apoli:summon_minion](/docs/datapack/entity-actions/summon_minion)), and geometry also renders on projectiles. See [On mobs](#on-mobs) for how textures and models map onto a mob. Textures and models must be in every viewer's resource pack.
+> This is a client-side rendering power. Both modes work on every living entity that holds the power (players, mobs, armor stands and the minions summoned by [apoli:summon_minion](/docs/datapack/entity-actions/summon_minion)), and geometry also renders on projectiles. See [On mobs](#on-mobs) for how textures and models map onto a mob. Textures and models must be in every viewer's resource pack, or travel with the data pack (see [Textures and assets in a data pack](/docs/datapack/introduction/textures-and-assets)).
 
 ## Fields for both modes
 

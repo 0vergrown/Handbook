@@ -49,3 +49,20 @@ The 1.21 names are also accepted in upper case (`ADD_VALUE`, `ADD_MULTIPLIED_BAS
 Modifiers run in two phases, base first and then total. Within a phase they follow the order of the table above, top first. When two modifiers share a phase and an operation, the order between them isn't defined, so don't rely on it.
 
 For resource operations (apoli:modify_resource and its apoli:change_resource alias), the resource value is both `Base` and `Total`, so the operations come down to a change of a single number.
+
+## On vanilla attributes
+
+Minecraft's own attributes only know the three vanilla operations. When [apoli:attribute](/docs/datapack/powers/attribute) puts a modifier on one, each of the other operations becomes one of those three, with an amount picked so the attribute comes out as the table above says.
+
+| Operation | Added to the attribute as |
+| --- | --- |
+| `add_base_early`, `add_base_late` | `add_value` with the same value. |
+| `multiply_base_additive` | `add_multiplied_base` with the same value. |
+| `multiply_base_multiplicative`, `multiply_total_additive`, `multiply_total_multiplicative` | `add_multiplied_total` with the same value. |
+| `standard_multiply_base`, `standard_multiply_total` | `add_multiplied_total` with the value minus 1, so `2` doubles the attribute. |
+| `standard_divide_base`, `standard_divide_total` | `add_multiplied_total` with `1 / value - 1`, so `2` halves the attribute. A value of `0` adds nothing. |
+| `add_total_early`, `add_total_late` | `add_value`, divided by the attribute's multipliers so the final value goes up by exactly the modifier's value. |
+| `min_base`, `max_base`, `set_base` | `add_value`, worked out again every tick from the attribute's base value and its other modifiers, so the value after the base multipliers lands on the modifier's value. A floor or cap that the value already respects adds nothing. |
+| `min_total`, `max_total`, `set_total` | The same, for the final value. |
+
+Vanilla adds every `add_value` amount before it applies any multiplier, so on these attributes `add_base_late` is multiplied like `add_base_early`. A `set_total` modifier also wins over `add_total_late` here, and set, min and max modifiers on one attribute don't take each other into account, so give an attribute only one of them at a time.

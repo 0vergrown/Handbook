@@ -13,6 +13,12 @@ apoli:dev_mode @a
 
 Without arguments it toggles for the player running the command. With `<targets>` it toggles for each of them separately, so two people can be in different states.
 
+## Carpet bots
+
+A [Carpet](/docs/compat/carpet/overview) bot has no chat, so when a player turns dev mode on for one, that player reads for it. The commands the bot's powers run are echoed to them with the bot's name in front, as in `[Bot] /say hello`, and the bot's cooldowns read `0`. Outlines and report lines go to the real players with dev mode on, as they always do.
+
+With Carpet installed, `apoli:dev_mode bots` toggles every Carpet bot on the server at once: on for all of them, or off when they all have it already. The player who runs it reads their commands.
+
 ## What changes while it is on
 
 ### Resources

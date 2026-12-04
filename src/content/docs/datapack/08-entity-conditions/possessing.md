@@ -1,10 +1,10 @@
 ---
 title: "Possessing (Entity Condition Type)"
-description: "Checks whether the entity is possessing a mob with apoli:possess."
+description: "Checks whether the entity is possessing a mob or a player with apoli:possess."
 navigation_title: "Possessing"
 ---
 
-Checks whether the entity is possessing a mob through [apoli:possess](/docs/datapack/bientity-actions/possess). The pairing is synced to clients, so this condition also works in powers that only change visuals.
+Checks whether the entity is possessing a mob or a player through [apoli:possess](/docs/datapack/bientity-actions/possess). The pairing is synced to clients, so this condition also works in powers that only change visuals.
 
 Type ID: `apoli:possessing`
 

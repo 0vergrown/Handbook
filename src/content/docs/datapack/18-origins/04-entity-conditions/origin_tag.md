@@ -9,7 +9,7 @@ Checks whether the player's origin carries one of the given tags, instead of nam
 Type ID: `origins:origin_tag`
 
 > [!NOTE]
-> This condition comes from the Origins mod. It only passes for players.
+> This condition comes from the Origins mod. It passes for players and for mobs given an origin with [`/origin`](/docs/datapack/commands/origin#mobs).
 
 ## Fields
 

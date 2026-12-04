@@ -72,4 +72,4 @@ What this command sets is held in memory for as long as the server runs. It surv
 
 On Minecraft 1.21 and later, these branches live under vanilla's `/tick`, so they need the same permission level it does: level 3, one above the level 2 the rest of Apoli's commands use. The same branches are also registered as `/apoli:tick entity` and `/apoli:tick chunk` at level 2 (or the `apoli.command.tick` node), which is the form to use in `.mcfunction` files, since functions run at level 2.
 
-Minecraft 1.20.1 has no `/tick` command. There, Apoli registers `/tick` itself with only the `entity` and `chunk` branches, at permission level 2 (or the `apoli.command.tick` node), and the operations for the whole server aren't available, so use `apoli:tick_rate` with `scope: dimension` instead.
+Minecraft 1.20.1 has no `/tick` command. There, Apoli registers `/tick` itself with only the `entity` and `chunk` branches, at permission level 2 (or the `apoli.command.tick` node). The operations for the whole server come from [Carpet](/docs/compat/carpet/overview) when it is installed, and without it, use `apoli:tick_rate` with `scope: dimension` instead.

@@ -1,6 +1,6 @@
 ---
 title: "Origin (Entity Condition Type)"
-description: "Checks whether the player has a given origin."
+description: "Checks whether the player, or a mob with origins, has a given origin."
 navigation_title: "Origin"
 ---
 
@@ -9,7 +9,7 @@ Checks whether the player currently has a given origin, on one [layer](/docs/dat
 Type ID: `origins:origin`
 
 > [!NOTE]
-> This condition comes from the Origins mod. It only passes for players, and any other entity fails it.
+> This condition comes from the Origins mod. It passes for players and for mobs given an origin with [`/origin`](/docs/datapack/commands/origin#mobs), and any other entity fails it.
 
 ## Fields
 

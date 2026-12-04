@@ -9,6 +9,7 @@ Compares the biome's temperature with a number.
 Type ID: `apoli:temperature`
 
 > [!TIP]
+>
 > [Minecraft Wiki: Biome (List of Overworld climates)](https://minecraft.wiki/w/Biome#List_of_Overworld_climates) lists the temperature of each vanilla biome.
 
 ## Fields

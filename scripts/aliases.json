@@ -180,6 +180,12 @@
 		"status",
 		"statistic"
 	],
+	"entity conditions/velocity": [
+		"sync:velocity"
+	],
+	"entity conditions/voice_disabled": [
+		"voice_muted"
+	],
 	"item actions/holder_action": [
 		"holder"
 	],
@@ -296,6 +302,9 @@
 	],
 	"powers/invulnerability": [
 		"fire_immunity"
+	],
+	"powers/mobs_ignore": [
+		"sync:mobs_ignore"
 	],
 	"powers/modify_accessory_slots": [
 		"modify_trinket_slot",

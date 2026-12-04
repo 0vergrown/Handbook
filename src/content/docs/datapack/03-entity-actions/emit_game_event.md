@@ -9,6 +9,7 @@ Emits a game event at the entity's position. Game events are what sculk sensors 
 Type ID: `apoli:emit_game_event`
 
 > [!TIP]
+>
 > [Minecraft Wiki: Sculk Sensor (Vibration amplitudes)](https://minecraft.wiki/w/Sculk_Sensor?oldid=2099339#Vibration_amplitudes) lists the vanilla game events you can use.
 
 ## Fields

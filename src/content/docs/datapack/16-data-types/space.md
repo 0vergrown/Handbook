@@ -18,3 +18,5 @@ A [String](/docs/datapack/data-types/string) that picks the coordinate system di
 | `velocity_normalized` | Like `velocity`, except the axes are normalized back to a length of 1 whenever they aren't zero, so they don't depend on how fast the entity moves, only that it is moving. |
 | `velocity_horizontal` | Like `velocity`, except the vertical velocity counts as `0`. |
 | `velocity_horizontal_normalized` | Like `velocity_horizontal`, except the axes are normalized back to a length of 1 whenever they aren't zero. |
+
+The server doesn't move players itself, so for a player the velocity spaces use the movement the player's game last reported. A player who isn't riding anything and whose game has reported no movement for more than two ticks counts as not moving.

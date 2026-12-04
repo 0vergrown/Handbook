@@ -19,6 +19,9 @@ Type ID: `apoli:spawn_entity`
 | `offset` | [Vector](/docs/datapack/data-types/vector) | `{"x": 0, "y": 0, "z": 0}` | Moves the spawn point away from the entity by this much, in blocks. |
 | `space` | [Space](/docs/datapack/data-types/space) | `"world"` | The frame `offset` is read in. `"local"` follows where the entity is looking, so `z` is forward and `x` is to its left. |
 
+> [!NOTE]
+> With a `tag`, a mob skips the random setup it would get from a natural spawn, the same as `/summon` with NBT. A slime keeps the `Size` from the tag instead of rolling its own, and a skeleton gets no bow unless the tag gives it `HandItems`. Without a `tag`, or with an empty one, the mob gets that setup. Entities in the tag's `Passengers` list spawn riding the new entity.
+
 ## Examples
 
 ```json

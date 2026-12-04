@@ -1,10 +1,10 @@
 ---
 title: "Origin (Command)"
-description: "Sets, queries and rerolls a player's origin, and manages stored origin data."
+description: "Sets, queries and rerolls the origin of a player or a mob, and manages stored origin data."
 navigation_title: "Origin"
 ---
 
-Manages which origin each player has in each [layer](/docs/datapack/origins/layers). The command comes from Origins, so it only exists when Origins is installed.
+Manages which origin each player has in each [layer](/docs/datapack/origins/layers). `set`, `revoke`, `random`, `has` and `get` also work on mobs ([Mobs](#mobs)). The command comes from Origins, so it only exists when Origins is installed.
 
 ## Sub-commands
 
@@ -50,6 +50,18 @@ origin revoke @s origins:origin
 ```
 
 The first line takes one origin out of the player's granted pool for that layer, or clears the layer if that origin was their pick. The second takes everything, the pick and the whole pool. A player currently swapped into a revoked origin goes back to their own origin.
+
+## Mobs
+
+```mcfunction
+origin set @e[type=minecraft:wolf,distance=..8] origins:origin example:phoenix
+origin random @e[type=minecraft:zombie,limit=1,sort=nearest] origins:origin
+origin revoke @e[type=minecraft:wolf] origins:origin
+```
+
+`set`, `revoke` and `random` take any living entity. A mob gets the origin's powers straight away and runs its origin chosen callbacks, keeps the origin when its chunk unloads and when the server restarts, and players near it are sent its origins. `has`, `get`, the [`origins:origin`](/docs/datapack/origins/origin) and [`origins:origin_tag`](/docs/datapack/origins/origin_tag) conditions and the `origin` selector option read a mob's origins the same way as a player's.
+
+A mob can't hold origins from a [swappable layer](/docs/datapack/origins/swapping), and `set` refuses one with a message. The screens, `gui` and `orb` stay player only.
 
 ## has and get
 

@@ -159,6 +159,10 @@ Map<ResourceLocation, List<Badge>> byPower = BadgeManager.BY_POWER;
 
 `BadgeManager.collectForSend(server)` builds the map that actually goes over the network, and it is where the automatic keybind and crafting recipe badges are made for powers that declared none. See the [badges guide](/docs/datapack/origins/badges) for the data pack side, including the sprite paths Origins ships.
 
+## Screens
+
+The choose and view screens have an API of their own, for mods that add a layout or build on the classic and grid screens. See [Origins screens](/docs/addon/api/origins-screens).
+
 ## Depending on Origins
 
 Origins is an ordinary mod dependency, but make it an optional one unless your addon is useless without it:

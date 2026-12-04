@@ -1,7 +1,7 @@
 ---
-title: "Item In Gui (Entity Condition Type)"
+title: "Item In GUI (Entity Condition Type)"
 description: "Counts the items in an apoli:gui menu's slots that pass a condition, and compares the count."
-navigation_title: "Item In Gui"
+navigation_title: "Item In GUI"
 ---
 
 Checks the items in the slots of one of the entity's [apoli:gui](/docs/datapack/powers/gui) menus.

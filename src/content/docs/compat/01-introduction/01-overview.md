@@ -28,6 +28,12 @@ Apoli ships integrations with a number of other mods. Each one is a gated module
 | [You're in Grave Danger](https://modrinth.com/mod/yigd) | [You're in Grave Danger](/docs/compat/youre-in-grave-danger/overview) | No new types. Puts power inventories in the grave and adds a grave inscription. |
 | [Gravestones](https://modrinth.com/mod/pneumono_gravestones) | [Gravestones](/docs/compat/gravestones/overview) | No new types. The same for Pneumono's Gravestones. |
 | [GraveStone Mod](https://modrinth.com/mod/gravestone-mod) | [GraveStone Mod](/docs/compat/gravestone-mod/overview) | No new types. The same for the GraveStone Mod on NeoForge. |
+| [FastWorkbench](https://modrinth.com/mod/fastworkbench), [FastSuite](https://modrinth.com/mod/fastsuite) | [FastWorkbench and FastSuite](/docs/compat/fast-workbench/overview) | No new types. Keeps the crafting powers and power-gated recipes working with their crafting tables. |
+| [AppleSkin](https://modrinth.com/mod/appleskin) | [AppleSkin](/docs/compat/appleskin/overview) | No new types. Shows food values from `apoli:modify_food` in its tooltips and hunger preview. |
+| [Spell Engine](https://modrinth.com/mod/spell-engine) | [Spell Engine](/docs/compat/spell-engine/overview) | Powers, actions and conditions for spells, and Apoli inside spell files. |
+| [Vic's Point Blank](https://modrinth.com/mod/vics-point-blank), [Timeless and Classics Zero](https://modrinth.com/mod/timeless-and-classics-zero) | [Guns](/docs/compat/guns/overview) | Powers, actions and conditions for gun damage, handling, reloads and ammo. |
+| [Exposure](https://modrinth.com/mod/exposure) | [Exposure](/docs/compat/exposure/overview) | Powers, actions and conditions for pictures, and pictures taken by a power. |
+| [Carpet](https://github.com/gnembon/fabric-carpet), [Carpet: NeoForged](https://github.com/chililisoup/neoforge-carpet) | [Carpet](/docs/compat/carpet/overview) | No new types. Treats fake players as bots without a client, adds dev mode for them, and lets the server tick scope drive Carpet's `/tick` on 1.20.1. |
 
 ## Two kinds of gating
 

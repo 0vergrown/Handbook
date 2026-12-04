@@ -31,9 +31,10 @@ Any other slot (`enderchest.*`, `horse.*`, `villager.*`) is ignored, with a warn
 
 ## What disabled means
 
-1. The inventory screen refuses an item dropped into the slot, and shift-clicking skips it.
-2. Picked-up items go around the slot and land somewhere else.
-3. Anything already in the slot is moved back into the entity's own inventory once, when the power is gained or unsuppressed, as `apoli:restrict_armor` does for armor. It is only dropped at the entity's feet if there is nowhere left to put it.
+1. The inventory screen refuses an item dropped into the slot, shift-clicking skips it, and the number keys can't swap an item into it.
+2. Using armor or an Elytra doesn't put it on while its slot is disabled, and the Swap Item With Offhand key (F by default) does nothing when it would move an item into a disabled slot.
+3. Picked-up items go around the slot and land somewhere else.
+4. Anything already in the slot is moved back into the entity's own inventory once, when the power is gained or unsuppressed, as `apoli:restrict_armor` does for armor. It is only dropped at the entity's feet if there is nowhere left to put it.
 
 > [!NOTE]
 > Items are moved out once, not every tick. A slot that a `condition` disables later keeps whatever is already in it and only refuses new items. If the slot should empty the moment the condition changes, add an [apoli:action_over_time](/docs/datapack/powers/action_over_time) that clears it.

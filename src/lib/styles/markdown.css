@@ -169,7 +169,6 @@
 	font: var(--ifm-font-weight-bold) var(--ifm-h5-font-size) / var(--ifm-heading-line-height)
 		var(--ifm-font-family-base);
 	margin-bottom: 0.3rem;
-	text-transform: uppercase;
 }
 
 .admonition__icon {

@@ -26,6 +26,12 @@ Only crafting recipes render, shaped and shapeless. An ID that resolves to a sme
 > [!TIP]
 > Origins logs a warning naming the recipe in either case, so check the server log when a badge shows no grid.
 
+## Results changed by modify_crafting
+
+The result slot shows what a player of the origin gets from the recipe. Every [`apoli:modify_crafting`](/docs/datapack/powers/modify_crafting) power in the same origin, or in the same [`apoli:multiple`](/docs/datapack/powers/multiple) power as the badge, is applied to it the way it applies to a real craft: its `recipe` and `item_condition` decide whether it matches, `result` replaces the item, and `item_action` runs on it. A custom name or custom model data that an item modifier sets shows in the badge, and so does a replaced item.
+
+The badge is built on the server without a player, so an `item_action` that needs the player, such as one that reads their name, can come out differently in the badge than in the crafting grid. A `modify_crafting` power that belongs to another origin never changes the badge.
+
 ## Examples
 
 ```json

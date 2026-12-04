@@ -40,7 +40,7 @@ A [String](/docs/datapack/data-types/string) holding a maths expression. Any fie
 | Mixed number | `_` | `c_a_b` | `c + (a / b)`. |
 | Exponentiation | `^` | `a^b` | Raises `a` to the power of `b` (right-associative). |
 | Factorial | `!` | `a!` | The factorial of `a`. |
-| Modulo | `#` | `a # b` | `a mod b`. |
+| Modulo | `#`, `mod` | `a # b`, `a mod b` | The remainder of `a / b`. It binds as tightly as `*` and `/`, so `10 mod 4 + 1` is `3`. |
 | Percentage | `%` | `a%` | `a` as a decimal percentage, `(a / 100)`. |
 | Negation | `-` | `-a` | The negative of `a`. |
 | Tetration (hyper-4) | `^^` | `a^^b` | `a` raised to itself `b` times. |
@@ -317,6 +317,7 @@ A few functions take a bare `namespace:path` ID as their first argument. Any oth
 | `resource_index_of(id, v)` | The first slot holding `v`, or `-1`. |
 | `has_resource(id)` | `1` if the entity has that resource at all, otherwise `0`. |
 | `has_power(id)` / `target_has_power(id)` / `actor_has_power(id)` | `1` if the entity holds that power, otherwise `0`. |
+| `gamerule(id)` | The value of a [data pack gamerule](/docs/datapack/introduction/gamerules). An on/off rule reads `1` or `0`, and a rule no pack defines reads `0`. |
 
 With the Origins mod installed, five more are registered:
 

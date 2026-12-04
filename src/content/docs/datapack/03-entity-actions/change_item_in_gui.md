@@ -1,7 +1,7 @@
 ---
-title: "Change Item In Gui (Entity Action Type)"
+title: "Change Item In GUI (Entity Action Type)"
 description: "Modifies, replaces or drops the items in an apoli:gui menu's slots."
-navigation_title: "Change Item In Gui"
+navigation_title: "Change Item In GUI"
 ---
 
 Changes the items in the slots of one of the entity's [apoli:gui](/docs/datapack/powers/gui) menus.

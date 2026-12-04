@@ -32,7 +32,7 @@ Type ID: `apoli:fire_projectile`
 | `entity_action_before_firing` | [Entity Action Type](/docs/datapack/entity-actions) | _optional_ | Runs on the entity firing the projectile, just before the projectile is created. |
 | `bientity_action_after_firing` | [Bi-entity Action Type](/docs/datapack/bientity-actions) | _optional_ | Runs as soon as the projectile is created, with the owner as the actor and the projectile as the target. |
 | `block_action_on_hit` | [Block Action Type](/docs/datapack/block-actions) | _optional_ | Runs on the block the projectile lands on. |
-| `bientity_action_on_miss` | [Bi-entity Action Type](/docs/datapack/bientity-actions) | _optional_ | Runs when the projectile misses, with the owner as the actor and the projectile as the target. |
+| `bientity_action_on_miss` | [Bi-entity Action Type](/docs/datapack/bientity-actions) | _optional_ | Runs when the projectile misses, with the owner as the actor and the projectile as the target. A firework rocket misses when it bursts in the air. See [Firework rockets](#firework-rockets). |
 | `bientity_action_on_hit` | [Bi-entity Action Type](/docs/datapack/bientity-actions) | _optional_ | Runs when the projectile hits an entity, with the projectile as the actor and the hit entity as the target. |
 | `owner_target_bientity_action_on_hit` | [Bi-entity Action Type](/docs/datapack/bientity-actions) | _optional_ | Runs when the projectile hits an entity, with the owner as the actor and the hit entity as the target. |
 | `tick_bientity_action` | [Bi-entity Action Type](/docs/datapack/bientity-actions) | _optional_ | Runs every tick of the projectile's flight, with the owner as the actor and the projectile as the target. |
@@ -207,6 +207,34 @@ A slow projectile with a high `turn_rate` circles in on its target like a wisp, 
 ```
 
 The bomb clings to the first block it hits and explodes three seconds later, and the blast is credited to whoever threw it.
+
+## Firework rockets
+
+A `minecraft:firework_rocket` gets the fuse a rocket gets when a player launches it: 10 ticks for each level of flight, counting one level for the rocket itself plus the `flight_duration` of the rocket item in `tag` (`FireworksItem`), and up to 11 random ticks on top. A rocket with no item data bursts after 10 to 21 ticks. Set `LifeTime` in `tag` to choose the fuse yourself, in ticks.
+
+A rocket that bursts in the air without touching anything has missed, so `bientity_action_on_miss` runs once, when it bursts. A rocket that strikes a block runs `block_action_on_hit` and the miss action there instead, and one that hits an entity runs only the hit actions. With `reflective`, it bounces off the blocks it strikes like any other projectile.
+
+```json
+{
+  "type": "apoli:fire_projectile",
+  "entity_type": "minecraft:firework_rocket",
+  "cooldown": 80,
+  "key": {
+    "key": "key.origins.primary_active"
+  },
+  "speed": 1.2,
+  "divergence": 0,
+  "bientity_action_on_miss": {
+    "type": "apoli:explode",
+    "power": 2,
+    "at_target": true,
+    "damage_self": false,
+    "destruction_type": "none"
+  }
+}
+```
+
+The rocket flies for about a second and leaves a blast where it bursts or strikes a wall, credited to the shooter. A rocket that hits an entity runs the hit actions instead, so pair it with `bientity_action_on_hit` to cover both.
 
 ## Examples
 

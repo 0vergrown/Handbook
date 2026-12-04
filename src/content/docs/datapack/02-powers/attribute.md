@@ -21,6 +21,8 @@ Type ID: `apoli:attribute` (type alias: `apoli:conditioned_attribute`, for packs
 
 At least one of `modifier` or `modifiers` must be present. The `attribute` field inside each modifier is required for this power, and the codec rejects a modifier without one with a clear error.
 
+Every [operation](/docs/datapack/data-types/attribute-modifier-operation) works here. Minecraft attributes only know three of them, so the others are turned into one of those three with a matching amount, as [On vanilla attributes](/docs/datapack/data-types/attribute-modifier-operation#on-vanilla-attributes) describes.
+
 ## Reach on 1.20.1
 
 `minecraft:player.block_interaction_range` and `minecraft:player.entity_interaction_range` are the attributes that control how far a player can reach. Vanilla added them in 1.20.5, so 1.20.1 doesn't have them.

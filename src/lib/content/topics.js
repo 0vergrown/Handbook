@@ -91,5 +91,7 @@ export const SECTION_DESCRIPTIONS = {
 	'compat/fast-workbench': 'Crafting powers and power-gated recipes through FastWorkbench and FastSuite.',
 	'compat/appleskin': 'Food values from apoli:modify_food in AppleSkin tooltips and the hunger preview.',
 	'compat/spell-engine': 'Powers, actions and conditions for Spell Engine spells, and Apoli inside spell files.',
-	'compat/guns': "Gun damage, headshots, aiming, fire rate and recoil for Vic's Point Blank and TACZ."
+	'compat/guns': "Gun damage, handling, reloads, ammo and shot effects for Vic's Point Blank and TACZ.",
+	'compat/exposure': "Powers, actions and conditions for Exposure's cameras and photographs, and pictures taken by a power.",
+	'compat/carpet': "Carpet's fake players as test bots, dev mode for them, and Carpet's /tick on 1.20.1."
 };

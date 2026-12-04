@@ -1,10 +1,10 @@
 ---
-title: "Has Spell (Entity Condition Type)"
-description: "Checks whether the entity can use a spell right now."
+title: "Has Spell (Item Condition Type)"
+description: "Checks whether an item carries a spell."
 navigation_title: "Has Spell"
 ---
 
-Checks whether the entity can use one of the matching spells right now. That counts the active spells its held weapon gives access to, its passive spells and its modifier spells, from every source, including [apoli:spells](/docs/compat/spell-engine/spells). Only players have spells.
+Checks whether an item carries one of the matching spells, as a spell book, a scroll or a spell weapon does. The [entity condition](/docs/compat/spell-engine/has_spell) of the same name checks the spells a player can use instead.
 
 Type ID: `apoli:has_spell`
 
@@ -18,24 +18,27 @@ Type ID: `apoli:has_spell`
 | `spell` | [Identifier](/docs/datapack/data-types/identifier) or [Array](/docs/datapack/data-types/array) of Identifiers | _optional_ | Spell IDs to match. Put `#` in front of an ID to name a spell tag. Without it, every spell matches. |
 | `school` | [Identifier](/docs/datapack/data-types/identifier) or [Array](/docs/datapack/data-types/array) of Identifiers | _optional_ | Spell schools to match, such as `spell_power:fire`. Without it, every school matches. |
 
+With neither field, any item that carries a spell passes. An item whose spell isn't loaded passes only when neither field is set.
+
 ## Examples
 
 ```json
 {
   "type": "apoli:has_spell",
-  "school": "spell_power:healing"
+  "school": "spell_power:frost"
 }
 ```
 
-This passes while the player has any healing spell ready to use.
+This passes for an item that carries a frost spell.
 
 ```json
 {
-  "type": "apoli:particle",
-  "particle": "minecraft:enchant",
-  "frequency": 10,
-  "condition": { "type": "apoli:has_spell", "spell": "#my_pack:forbidden" }
+  "type": "apoli:equipped_item",
+  "equipment_slot": "mainhand",
+  "item_condition": {
+    "type": "apoli:has_spell"
+  }
 }
 ```
 
-The holder gives off enchanting particles while they carry a forbidden spell.
+As an entity condition, this passes while the entity holds an item that carries a spell.

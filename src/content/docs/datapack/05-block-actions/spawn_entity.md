@@ -20,6 +20,9 @@ Type ID: `apoli:spawn_entity`
 > [!NOTE]
 > The action runs on any spawned entity, living or not, including markers, arrows, item frames and armour stands.
 
+> [!NOTE]
+> With a `tag`, a mob skips the random setup it would get from a natural spawn, the same as `/summon` with NBT. A slime keeps the `Size` from the tag instead of rolling its own, and a skeleton gets no bow unless the tag gives it `HandItems`. Without a `tag`, or with an empty one, the mob gets that setup. Entities in the tag's `Passengers` list spawn riding the new entity.
+
 ## Examples
 
 ```json

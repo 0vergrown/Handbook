@@ -31,6 +31,8 @@ Type ID: `apoli:modify_crafting`
 
 `recipe` is matched against the recipe's ID, which includes recipes added by [apoli:recipe](/docs/datapack/powers/recipe). For those, use the `id` you gave inside that power's `recipe` object.
 
+With Origins, a [crafting recipe badge](/docs/datapack/origins/badge_crafting_recipe) in the same origin shows the result after `result` and `item_action`, so the badge matches what the player crafts.
+
 ## Examples
 
 ```json

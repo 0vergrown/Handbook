@@ -256,7 +256,7 @@ function rehypeAdmonitions() {
 			if (!match) return;
 			const kind = KINDS[match[1].toLowerCase()];
 			if (!kind) return;
-			const label = match[2].trim() || match[1].toLowerCase();
+			const label = match[2].trim() || match[1].charAt(0).toUpperCase() + match[1].slice(1).toLowerCase();
 			dropLeading(paragraph, match[0].length);
 			if (!paragraph.children.length || !textOf(paragraph).trim()) {
 				node.children.splice(node.children.indexOf(paragraph), 1);

@@ -13,6 +13,7 @@ Type ID: `apoli:teleport_to_spawn`
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
 | `player_spawn` | [Boolean](/docs/datapack/data-types/boolean) | `true` | Whether to use the player's own respawn point. It falls back to the world spawn when the entity isn't a player, has no respawn point set, its respawn dimension isn't loaded, or the respawn point no longer works. `false` always uses the world spawn. |
+| `before_action` | [Entity Action Type](/docs/datapack/entity-actions) | _optional_ | Runs on the entity right before it moves, once every check has passed. [apoli:prevent_teleport](/docs/datapack/powers/prevent_teleport) is checked before it runs, so a refused teleport runs `fail_action` without it. If the action removes the entity, nothing else happens. |
 | `success_action` | [Entity Action Type](/docs/datapack/entity-actions) | _optional_ | Runs on the entity once it has arrived. |
 | `fail_action` | [Entity Action Type](/docs/datapack/entity-actions) | _optional_ | Runs on the entity when the teleport is refused, which for this action means [apoli:prevent_teleport](/docs/datapack/powers/prevent_teleport). |
 

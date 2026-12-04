@@ -9,6 +9,7 @@ Checks whether the entity belongs to an entity group, such as undead or arthropo
 Type ID: `apoli:entity_group`
 
 > [!TIP]
+>
 > [Minecraft Wiki: Mob (Classification)](https://minecraft.wiki/w/Mob#Classification) explains the entity groups.
 
 ## Fields

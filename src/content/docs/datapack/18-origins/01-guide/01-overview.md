@@ -42,6 +42,7 @@ Origins live in `data/<namespace>/origins/`, and the file name is the origin's I
 | `upgrades` | [Array](/docs/datapack/data-types/array) of [upgrades](#upgrading-into-another-origin) | `[]` | Conditions that turn this origin into another one (see [Upgrading into another origin](#upgrading-into-another-origin)). |
 | `custom_gui` | [Identifier](/docs/datapack/data-types/identifier) or [Object](/docs/datapack/data-types/object) | _optional_ | The textures the choose and view screens use while this origin is shown (see [Custom GUIs](/docs/datapack/origins/custom-gui)). It wins over the layer's `custom_gui`. |
 | `tags` | [String](/docs/datapack/data-types/string) or [Array](/docs/datapack/data-types/array) of strings | `[]` | Free-form labels on the origin. [origins:origin_tag](/docs/datapack/origins/origin_tag) tests them, so a condition can name a group of origins instead of listing IDs. |
+| `hidden` | [Boolean](/docs/datapack/data-types/boolean) | `false` | Keeps the origin's layer off the View Origin screen for a player who has it, and the origin off their grave inscription. Other origins in the same layer show as usual (see [Hiding an origin from the view screen](#hiding-an-origin-from-the-view-screen)). |
 
 ## Upgrading into another origin
 
@@ -107,6 +108,52 @@ The current holder keeps the origin. A cap never revokes an origin someone alrea
 > Explicit grants aren't capped. `/origin set`, [origins:grant_origin](/docs/datapack/origins/grant_origin), [origins:transfer_origin](/docs/datapack/origins/transfer_origin) and [origins:copy_origin](/docs/datapack/origins/copy_origin) all go through regardless, so an operator or a data pack can always hand out an origin. Only selection by players is limited.
 
 Layer-wide defaults go on the layer as [`max_players_per_origin`](/docs/datapack/origins/layers#capping-a-whole-layer), and `/origin cap` inspects and clears the record (see [the command](/docs/datapack/commands/origin#cap)).
+
+## Hiding an origin from the view screen
+
+The `hidden` field keeps one origin off the View Origin screen, the one the O key opens. A player who has a hidden origin doesn't see that origin's layer there, and the origin is left off their [grave inscription](/docs/addon/api/grave-inscriptions). Other origins in the same layer show as usual. A layer's own `hidden` field hides every origin in the layer (see [Layers](/docs/datapack/origins/layers)), so use the origin's field to hide one or two.
+
+Choosing, swapping and everything else work the same for a hidden origin. The field is sent to the client with the rest of the origin, because the screen runs on the client.
+
+A common use is a layer of variants that only some players choose from. Everyone else gets an empty placeholder origin on their own, and the layer stays off their screen.
+
+```json title="data/example/origins/empty_variant.json"
+{
+  "name": "Empty",
+  "description": "",
+  "icon": { "item": "minecraft:air" },
+  "unchoosable": true,
+  "hidden": true
+}
+```
+
+```json title="data/example/origin_layers/variant.json"
+{
+  "auto_choose": true,
+  "revalidate": true,
+  "origins": [
+    {
+      "condition": {
+        "type": "origins:origin",
+        "origin": "example:main",
+        "layer": "origins:origin"
+      },
+      "origins": ["example:variant_a", "example:variant_b"]
+    },
+    {
+      "condition": {
+        "type": "origins:origin",
+        "origin": "example:main",
+        "layer": "origins:origin",
+        "inverted": true
+      },
+      "origins": ["example:empty_variant"]
+    }
+  ]
+}
+```
+
+Players who picked `example:main` choose a variant and still see it on the View Origin screen. Everyone else is given the empty variant automatically, and the layer doesn't show for them.
 
 ## The `icon` field
 

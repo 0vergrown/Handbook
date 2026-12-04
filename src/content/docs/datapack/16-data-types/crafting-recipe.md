@@ -12,7 +12,7 @@ An [Object](/docs/datapack/data-types/object) that describes a shapeless or shap
 | --- | --- | --- | --- |
 | `type` | [Identifier](/docs/datapack/data-types/identifier) | _required_ | The type of recipe, either `minecraft:crafting_shaped` or `minecraft:crafting_shapeless`. Other recipe types aren't supported. |
 | `id` | [Identifier](/docs/datapack/data-types/identifier) | _required_ | An ID for this recipe. In [`apoli:recipe`](/docs/datapack/powers/recipe) it is optional (the power's ID is used instead), and several powers can share one, see [Sharing an `id`](/docs/datapack/powers/recipe#sharing-an-id). A power's recipe replaces a data pack recipe with the same ID. |
-| `result` | [Object](/docs/datapack/data-types/object) | _required_ | The crafted item: `id` (the item), an optional `count` (default `1`) and optional `components`. On 1.20.1 the item is written as `item` instead of `id`, and the result can't carry NBT. |
+| `result` | [Object](/docs/datapack/data-types/object) | _required_ | The crafted item: `id` (the item), an optional `count` (default `1`) and optional `components`. On 1.20.1 vanilla names the item `item`, and `id` is read as `item` when `item` is missing, so the same result works on both versions. The 1.20.1 result can't carry NBT. |
 
 ## Fields (shapeless)
 

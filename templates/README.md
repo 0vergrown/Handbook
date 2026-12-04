@@ -25,6 +25,6 @@ Write the prose with the humanizer skill in `Node/60 Sources/raw/humanizer-main`
 - Open with one or two sentences on what the type does. Don't repeat the frontmatter description word for word.
 - List every field in the table, and link nested types to their data type pages.
 - Give at least one example that works when pasted into a data pack, and say in one line what it does.
-- Put a gotcha in an admonition (`> [!NOTE]`, `> [!TIP]`, `> [!WARNING]` or `> [!DANGER]`).
+- Put a gotcha in an admonition (`> [!NOTE]`, `> [!TIP]`, `> [!WARNING]` or `> [!DANGER]`). When the body starts with a link, put a line holding only `>` under the marker. Without it the parser reads the marker and the link as one reference, and the raw Markdown shows up as the admonition's title.
 - Describe what the mod does now. Version history and fix announcements belong in a blog post.
 - No em dashes, no decorative bold, and no HTML comments.

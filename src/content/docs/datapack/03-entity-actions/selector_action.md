@@ -9,6 +9,7 @@ Runs a bi-entity action on the entities a target selector finds. The actor is th
 Type ID: `apoli:selector_action`
 
 > [!TIP]
+>
 > [Minecraft Wiki: Target selectors](https://minecraft.wiki/w/Target_selectors) explains how target selectors work.
 
 ## Fields

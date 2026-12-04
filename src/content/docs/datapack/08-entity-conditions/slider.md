@@ -15,7 +15,7 @@ Type ID: `apoli:slider`
 | `gui` | [Identifier](/docs/datapack/data-types/identifier) | _required_ | The GUI power's ID, or the `id` set on it. |
 | `slider` | [String](/docs/datapack/data-types/string) | _required_ | The `id` of the slider in that menu. |
 | `comparison` | [Comparison](/docs/datapack/data-types/comparison) | _required_ | How the slider's value is compared with `compare_to`. |
-| `compare_to` | [Float](/docs/datapack/data-types/float) | _required_ | The number the value is compared with. |
+| `compare_to` | [Float](/docs/datapack/data-types/float) or [Expression](/docs/datapack/data-types/expression) | _required_ | The number the value is compared with. |
 
 While the menu is open, the condition reads the slider as the player is moving it. While it is closed, it reads the saved value if the menu's `memory` is on, and the slider's `start_value` otherwise. The condition fails when the entity doesn't have the GUI power or the menu has no slider with that `id`.
 

@@ -2,12 +2,10 @@
 title: "Switch Shape (Entity Action Type)"
 description: "Changes the player's WoodWalkers shape."
 navigation_title: "Switch Shape"
-aliases: ["change_shape", "morph", "shappoli:switch_shape"]
+aliases: ["change_shape", "morph", "shappoli:switch_shape", "shappoli:change_shape", "shappoli:morph"]
 ---
 
-Changes the player's shape. With no `shape`, it clears the shape and returns them to normal.
-
-There is a bi-entity version of this action too, which takes its shape from the target, and that is how you make a player become whatever they just killed.
+Changes the player's shape. With no `shape`, it clears the shape and returns them to normal. The [bi-entity action](/docs/compat/woodwalkers/switch_shape_bientity) of the same name can copy the target's shape instead, which is how a player becomes whatever they just killed.
 
 Type ID: `apoli:switch_shape` (aliases `apoli:change_shape`, `apoli:morph`, `shappoli:switch_shape`)
 
@@ -60,14 +58,3 @@ This turns the player back into themselves.
 ```
 
 This picks a shape with variant data, a black cat.
-
-```json
-{
-  "type": "apoli:action_on_kill",
-  "bientity_action": {
-    "type": "apoli:switch_shape"
-  }
-}
-```
-
-With the bi-entity form, the player becomes whatever they kill.

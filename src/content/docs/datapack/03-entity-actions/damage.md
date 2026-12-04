@@ -12,6 +12,7 @@ Type ID: `apoli:damage`
 > `amount` is optional, and leaving it out deals damage equal to the entity's max health. That is deliberate: an action can leave `amount` out and set the damage entirely with `modifier` or `modifiers`, as the second example below does. It also means a misspelled or unknown field name silently becomes a one-shot, because unknown keys are ignored. If a power always deals exactly the entity's max health, check the spelling of `amount` first.
 
 > [!TIP]
+>
 > [Minecraft Wiki: Damage type](https://minecraft.wiki/w/Damage_type) and [Minecraft Wiki: Damage type tag (Java Edition)](https://minecraft.wiki/w/Damage_type_tag_(Java_Edition)) explain the vanilla damage types and damage type tags.
 
 ## Fields

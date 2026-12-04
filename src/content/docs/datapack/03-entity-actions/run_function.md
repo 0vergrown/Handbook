@@ -16,6 +16,10 @@ The entity doesn't need to hold the function power. The ID is looked up in the l
 | --- | --- | --- | --- |
 | `function` | [Identifier](/docs/datapack/data-types/identifier) | _required_ | The `apoli:function` power to run. |
 | `arguments` | [Object](/docs/datapack/data-types/object) | `{}` | One entry per parameter the function declares. A value can be any JSON the target field accepts. |
+| `use_expressions` | [Boolean](/docs/datapack/data-types/boolean) | `false` | Reads every string in `arguments` as an [Expression](/docs/datapack/data-types/expression) and passes the number it works out to, evaluated on the entity each time the action runs. A whole number is passed as an integer. Numbers, booleans and objects pass through as they are. |
+
+> [!WARNING]
+> With `use_expressions`, a string argument that isn't an expression stops the power from loading, and an ID such as `minecraft:diamond` reads as a resource and turns into a number. Pass text arguments from a separate `apoli:run_function` without `use_expressions`.
 
 ## Examples
 
@@ -28,6 +32,21 @@ The entity doesn't need to hold the function power. The ID is looked up in the l
   }
 }
 ```
+
+With values worked out when it runs:
+
+```json
+{
+  "type": "apoli:run_function",
+  "function": "example:hurt",
+  "use_expressions": true,
+  "arguments": {
+    "amount": "health / 4"
+  }
+}
+```
+
+This passes a quarter of the entity's current health as `amount`.
 
 Without arguments:
 

@@ -29,4 +29,4 @@ This action has no fields.
 }
 ```
 
-With this power, pressing sneak while possessing a mob leaves it.
+With this power, pressing sneak leaves a possession, whether the player is steering a mob or watching another player. A possession has no exit key of its own, so this is how the possessor leaves before the `duration` runs out.

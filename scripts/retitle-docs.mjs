@@ -96,6 +96,21 @@ const PAGE_KIND = {
 		power: ['Reward Type', null],
 		modify_resource: ['Reward Type', null]
 	},
+	'compat/13-woodwalkers': {
+		action_on_shape_change: ['Power Type', 'powers'],
+		action_on_shape_ability_use: ['Power Type', 'powers'],
+		prevent_shape_change: ['Power Type', 'powers'],
+		prevent_shape_ability_use: ['Power Type', 'powers'],
+		switch_shape: ['Entity Action Type', 'entity actions'],
+		shape_action: ['Entity Action Type', 'entity actions'],
+		use_shape_ability: ['Entity Action Type', 'entity actions'],
+		change_shape_ability_cooldown: ['Entity Action Type', 'entity actions'],
+		switch_shape_bientity: ['Bi-Entity Action Type', 'bientity actions'],
+		shape_condition: ['Entity Condition Type', 'entity conditions'],
+		has_shape_ability: ['Entity Condition Type', 'entity conditions'],
+		can_use_shape_ability: ['Entity Condition Type', 'entity conditions'],
+		shape_ability_cooldown: ['Entity Condition Type', 'entity conditions']
+	},
 	'compat/24-spell-engine': {
 		action_on_spell_cast: ['Power Type', 'powers'],
 		action_on_spell_hit: ['Power Type', 'powers'],
@@ -103,11 +118,14 @@ const PAGE_KIND = {
 		prevent_spell_cast: ['Power Type', 'powers'],
 		bypass_spell_requirements: ['Power Type', 'powers'],
 		spells: ['Power Type', 'powers'],
+		modify_spell: ['Power Type', 'powers'],
 		cast_spell: ['Entity Action Type', 'entity actions'],
+		cast_spell_bientity: ['Bi-Entity Action Type', 'bientity actions'],
 		clear_spell_cooldown: ['Entity Action Type', 'entity actions'],
 		casting_spell: ['Entity Condition Type', 'entity conditions'],
 		spell_on_cooldown: ['Entity Condition Type', 'entity conditions'],
 		has_spell: ['Entity Condition Type', 'entity conditions'],
+		has_spell_item: ['Item Condition Type', 'item conditions'],
 		spell: ['Damage Condition Type', 'damage conditions']
 	},
 	'compat/25-guns': {
@@ -120,9 +138,32 @@ const PAGE_KIND = {
 		prevent_gun_fire: ['Power Type', 'powers'],
 		action_on_gun_fire: ['Power Type', 'powers'],
 		action_on_gun_block_hit: ['Power Type', 'powers'],
+		modify_gun: ['Power Type', 'powers'],
+		prevent_gun_reload: ['Power Type', 'powers'],
+		prevent_gun_melee: ['Power Type', 'powers'],
+		action_on_gun_hit: ['Power Type', 'powers'],
+		action_on_gun_kill: ['Power Type', 'powers'],
+		action_on_gun_reload: ['Power Type', 'powers'],
+		action_on_gun_melee: ['Power Type', 'powers'],
+		refill_ammo: ['Entity Action Type', 'entity actions'],
+		refill_ammo_item: ['Item Action Type', 'item actions'],
 		aiming: ['Entity Condition Type', 'entity conditions'],
+		reloading_gun: ['Entity Condition Type', 'entity conditions'],
 		gun: ['Item Condition Type', 'item conditions'],
+		gun_ammo: ['Item Condition Type', 'item conditions'],
 		gun_damage: ['Damage Condition Type', 'damage conditions']
+	},
+	'compat/26-exposure': {
+		action_on_picture: ['Power Type', 'powers'],
+		action_when_pictured: ['Power Type', 'powers'],
+		prevent_picture: ['Power Type', 'powers'],
+		action_on_picture_click: ['Power Type', 'powers'],
+		take_picture: ['Entity Action Type', 'entity actions'],
+		picture_action: ['Entity Action Type', 'entity actions'],
+		teleport_to_picture: ['Entity Action Type', 'entity actions'],
+		update_picture: ['Item Action Type', 'item actions'],
+		pictured: ['Bi-Entity Condition Type', 'bientity conditions'],
+		picture: ['Item Condition Type', 'item conditions']
 	}
 };
 
@@ -143,7 +184,10 @@ const ACRONYMS = new Map([
 	['npc', 'NPC'],
 	['id', 'ID'],
 	['ai', 'AI'],
-	['fov', 'FOV']
+	['fov', 'FOV'],
+	['gui', 'GUI'],
+	['fps', 'FPS'],
+	['ram', 'RAM']
 ]);
 
 function prettyName(id) {

@@ -1,7 +1,7 @@
 ---
-title: "Shape (Entity Condition Type)"
+title: "Shape Condition (Entity Condition Type)"
 description: "Tests a bi-entity condition between the player and their current shape."
-navigation_title: "Shape"
+navigation_title: "Shape Condition"
 aliases: ["shape", "shappoli:shape_condition", "shappoli:shape"]
 ---
 

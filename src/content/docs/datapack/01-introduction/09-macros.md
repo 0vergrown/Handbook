@@ -128,4 +128,5 @@ A call that fails stays in the file as written, so the field it sits in fails li
 > Macros expand in power files, in `data/<namespace>/powers`. Origin, layer, global power and skill tree files do not read them.
 
 > [!TIP]
+>
 > [`apoli:function`](/docs/datapack/powers/function) is the runtime counterpart: a real power that runs as an entity action and is built the first time it is called. A macro is plain JSON reuse, works in any position and is gone before the game starts.

@@ -2,7 +2,7 @@
 title: "Shape Action (Entity Action Type)"
 description: "Runs a bi-entity action between the player and their shape."
 navigation_title: "Shape Action"
-aliases: ["action_on_shape", "shappoli:shape_action"]
+aliases: ["action_on_shape", "shappoli:shape_action", "shappoli:action_on_shape"]
 ---
 
 Runs a [bi-entity action](/docs/datapack/bientity-actions) with the player as the actor and their current shape as the target. A player with no shape is their own target.

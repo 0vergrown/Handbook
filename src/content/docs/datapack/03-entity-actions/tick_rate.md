@@ -29,7 +29,7 @@ Fields you leave out stay as they were, so a second call with only `frozen: fals
 It is also global and isn't reference-counted, so the last thing to set it wins. Apoli remembers the rate and freeze state the server had before it first touched them, and `duration` and `reset: true` both restore that instead of assuming 20 TPS. That matters when an operator has already run `/tick rate` themselves.
 
 > [!NOTE]
-> `scope: server` isn't available on Minecraft 1.20.1, which has no `/tick` command. Use `dimension` there.
+> Minecraft 1.20.1 has no `/tick` command of its own. There, `scope: server` drives Carpet's `/tick` when [Carpet](/docs/compat/carpet/overview) is installed. Without Carpet it does nothing and logs a warning once, so use `dimension` instead.
 
 ## Examples
 
