@@ -4,7 +4,7 @@ description: "Opens a menu built from data: images, text, text boxes, buttons, s
 navigation_title: "GUI"
 ---
 
-Gives the player a menu built entirely from JSON. It opens with a key, and its `elements` list places images, text, text boxes, buttons, sliders, entity previews and item slots on the screen. The menu is a real Minecraft container, so slots sync, shift-clicking and the carried item work the same way they do in a chest.
+Gives the player a menu built entirely from JSON. It opens with a key or from an action, and its `elements` list places images, text, text boxes, buttons, sliders, entity previews and item slots on the screen. The menu is a real Minecraft container, so slots sync, shift-clicking and the carried item work the same way they do in a chest.
 
 Type ID: `apoli:gui`
 
@@ -14,6 +14,7 @@ Type ID: `apoli:gui`
 | --- | --- | --- | --- |
 | `title` | [Text Component](/docs/datapack/data-types/text-component) | _optional_ | The name drawn in the top-left corner of the menu. Without it, no title is drawn. |
 | `key` | [Key](/docs/datapack/data-types/key) | `{"key": "key.apoli.primary_active"}` | The key that opens the menu. |
+| `open_with_key` | [Boolean](/docs/datapack/data-types/boolean) | `true` | Whether `key` opens the menu. With `false`, the power ignores `key`, and the menu only opens from [apoli:open_gui](/docs/datapack/entity-actions/open_gui). |
 | `id` | [Identifier](/docs/datapack/data-types/identifier) | _the power's ID_ | The name the menu's saved items and slider values are stored under, and the name that conditions and actions use to find the menu. Two GUI powers with the same `id` share their storage. |
 | `width` | [Integer](/docs/datapack/data-types/integer) | `176` | The width of the menu's box in GUI pixels. |
 | `height` | [Integer](/docs/datapack/data-types/integer) | `166` | The height of the menu's box in GUI pixels. |
@@ -23,6 +24,7 @@ Type ID: `apoli:gui`
 | `show_vanilla_background` | [Boolean](/docs/datapack/data-types/boolean) | `false` | Draws the plain gray panel that vanilla containers use behind the whole box, and a slot frame behind every slot. |
 | `memory` | [Boolean](/docs/datapack/data-types/boolean) | `true` | Saves the items in the slots and the slider values on the player, so the menu opens the way it was left. |
 | `pause_game` | [Boolean](/docs/datapack/data-types/boolean) | `false` | Pauses a singleplayer game while the menu is open. |
+| `closeable` | [Boolean](/docs/datapack/data-types/boolean) | `true` | Whether the player can close the menu with Esc, the inventory key or `key`. With `false`, it stays open until [apoli:close_gui](/docs/datapack/entity-actions/close_gui) or the server closes it. |
 | `elements` | [Array](/docs/datapack/data-types/array) of GUI elements | `[]` | What the menu shows. Each entry is one of [Image](/docs/datapack/data-types/gui-image), [Text](/docs/datapack/data-types/gui-text), [Text Box](/docs/datapack/data-types/gui-text-box), [Tooltip](/docs/datapack/data-types/gui-tooltip), [Button](/docs/datapack/data-types/gui-button), [Slider](/docs/datapack/data-types/gui-slider), [Entity](/docs/datapack/data-types/gui-entity), [Slot](/docs/datapack/data-types/gui-slot) or [Slot Grid](/docs/datapack/data-types/gui-slot-grid), picked by its `type`. |
 
 ## Laying out the menu
@@ -61,7 +63,14 @@ A token that can't be read is shown as it is. The actions of every element in th
 
 ## Opening and closing
 
-The menu opens when the player presses `key`. Any other trigger can open it with [apoli:open_gui](/docs/datapack/entity-actions/open_gui), which takes the power's ID or its `id` in `power`. The menu closes with Esc, the inventory key, or `key` pressed again, and the server closes it when the player loses the power or its condition stops passing.
+The menu opens when the player presses `key`. Any other trigger can open it with [apoli:open_gui](/docs/datapack/entity-actions/open_gui), which takes the power's ID or its `id` in `power`. With `open_with_key` set to `false`, the key does nothing for this power and actions are the only way to open the menu.
+
+The player closes the menu with Esc or the inventory key, and with `key` when the menu was opened by it. [apoli:close_gui](/docs/datapack/entity-actions/close_gui) closes it from an action, such as a button's `action_on_press`. The server closes it when the player loses the power or its condition stops passing.
+
+Setting `closeable` to `false` turns off Esc, the inventory key and `key`, so the menu stays up until something runs `apoli:close_gui`. That's how you make a dialog the player has to answer: give each choice a button that does its work and then closes the menu.
+
+> [!NOTE]
+> A menu that can't be closed still goes away when the player dies or leaves the game. If the answer matters, check for it and open the menu again, for example from an [apoli:action_over_time](/docs/datapack/powers/action_over_time) power whose condition passes until the player has chosen.
 
 ## Saved items and sliders
 
@@ -136,3 +145,46 @@ This gives the player a three-slot pouch on the secondary key, drawn like a vani
 ```
 
 This opens a small panel with one slider that sets the player's scale between 0.5 and 2 in steps of 0.1, and `$(slider)` carries the value into both the label and the command.
+
+```json
+{
+	"type": "apoli:gui",
+	"title": "A stranger asks your name",
+	"open_with_key": false,
+	"closeable": false,
+	"show_inventory": false,
+	"show_vanilla_background": true,
+	"height": 70,
+	"elements": [
+		{
+			"type": "apoli:button",
+			"text": "Tell them",
+			"anchor": "center",
+			"x": -42,
+			"action_on_press": {
+				"type": "apoli:and",
+				"actions": [
+					{
+						"type": "apoli:execute_command",
+						"command": "tag @s add told_name"
+					},
+					{
+						"type": "apoli:close_gui"
+					}
+				]
+			}
+		},
+		{
+			"type": "apoli:button",
+			"text": "Stay quiet",
+			"anchor": "center",
+			"x": 42,
+			"action_on_press": {
+				"type": "apoli:close_gui"
+			}
+		}
+	]
+}
+```
+
+This dialog has no key, so it only opens from [apoli:open_gui](/docs/datapack/entity-actions/open_gui), and Esc doesn't close it. Both buttons close it, and the first one also tags the player.

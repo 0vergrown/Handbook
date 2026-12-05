@@ -16,7 +16,7 @@ Type ID: `apoli:action_on_key_sequence`
 | `success_action` | [Entity Action Type](/docs/datapack/entity-actions) | _optional_ | Runs when the whole sequence has been entered. |
 | `fail_action` | [Entity Action Type](/docs/datapack/entity-actions) | _optional_ | Runs when a key press breaks a partial match. |
 | `cooldown` | [Integer](/docs/datapack/data-types/integer) or [Expression](/docs/datapack/data-types/expression) | `0` | Ticks to ignore input for after a success. |
-| `timeout` | [Integer](/docs/datapack/data-types/integer) | `20` | Ticks without a tracked key press before a partial combo is forgotten. `0` never expires. |
+| `timeout` | [Integer](/docs/datapack/data-types/integer) | `20` | Ticks without a tracked key press before a partial combo is forgotten, counting ticks while the power's condition fails. `0` never expires. |
 | `hud_render` | [HUD Render](/docs/datapack/data-types/hud-render) | _optional_ | How the cooldown is shown. |
 | `keys` | [Array](/docs/datapack/data-types/array) of [Functional Key](/docs/datapack/data-types/key) | _required_ | The keys this power watches. Each can carry its own action, which runs on every press. |
 | `key_sequence` | [Array](/docs/datapack/data-types/array) of [Sequence Step](/docs/datapack/data-types/sequence-step) | _required_ | The combo, in order. A plain key name is one press, and an object makes that position a multi-tap or a hold. |
@@ -86,3 +86,4 @@ Positions are matched against rising edges, the tick a key goes from up to down.
 - A success resets progress to zero, and matches never overlap themselves.
 - All of a player's key sequence powers are matched in one pass per tick, so they always settle conflicts between each other the same way.
 - `cooldown` starts on success and ignores input, including the actions on each key, until it expires.
+- While the power's condition fails, it ignores input, can't fire, and doesn't make a shorter combo wait for it. Those ticks still count toward `timeout`, so a combo started before the condition failed is dropped after `timeout` ticks instead of finishing later. With `timeout` at `0`, the progress is kept until the condition passes again.

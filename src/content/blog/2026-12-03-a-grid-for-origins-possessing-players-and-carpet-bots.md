@@ -9,11 +9,11 @@ This is Apoli 1.144.0 and Origins 1.55.0, on Fabric 1.20.1, Fabric 1.21.1 and Ne
 
 ## A grid for choosing origins
 
-[Alternate Origin GUI](https://github.com/UltrusBot/AltOriginGui) by UltrusBot is one of the most popular Origins add-ons. It replaces the one-at-a-time choose screen with a panel that shows the whole layer as a grid, next to the usual origin window. It was made for Apace's Origins, and Alpha's Everything Addon has a port of it. Origins now has it built in, under the MIT License it was released with.
+Paging through a big layer one origin at a time gets old fast, so Origins now has a second choose screen. It puts a panel next to the usual origin window that shows the whole layer as a grid.
 
 It's off by default. Set Selection Screen to Grid in the Origins config, from Mod Menu or Catalogue on Fabric or the Config button in NeoForge's mod list, or put `"selection_screen": "origins:grid"` in the config file. The panel has a search box that matches names and IDs, a sort button for impact, name and pack, and pages once a layer has more than 35 origins. When the window is too small for both the panel and the origin window, it quietly goes back to arrows.
 
-The original drew the panel from one texture sheet. Here every piece is its own file, the same way the rest of the origin screen already works: background, border, four slot states, the impact markers with their hover versions, the random icon and the sort button. A layer's `custom_gui` theme can ship a `grid` folder to retexture the panel, and anything it leaves out comes from the default grid. The [custom GUI guide](/docs/datapack/origins/custom-gui#the-grid-screen) lists every file with its size and position.
+Every piece of the panel is its own file, the same way the rest of the origin screen already works: background, border, four slot states, the impact markers with their hover versions, the random icon and the sort button. A layer's `custom_gui` theme can ship a `grid` folder to retexture the panel, and anything it leaves out comes from the default grid. The [custom GUI guide](/docs/datapack/origins/custom-gui#the-grid-screen) lists every file with its size and position.
 
 ## Screens from other mods
 

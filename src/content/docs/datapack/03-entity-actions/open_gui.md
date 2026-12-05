@@ -19,3 +19,5 @@ Type ID: `apoli:open_gui`
 ```
 
 This opens the `example:menu` menu for the player who has that GUI power.
+
+The action opens the menu even when the power's `open_with_key` is `false`, which is how a menu without a key is opened. [apoli:close_gui](/docs/datapack/entity-actions/close_gui) closes it again.

@@ -75,7 +75,7 @@ The position follows the name plate image that ends up on screen, so a resource 
 
 ## The grid screen
 
-The grid screen is a layout for choosing an origin, based on [Alternate Origin GUI](https://github.com/UltrusBot/AltOriginGui) by UltrusBot and used under the MIT License. It puts a panel next to the usual origin window, holding:
+The grid screen is a layout for choosing an origin. It puts a panel next to the usual origin window, holding:
 
 - a search box that filters the layer by origin name or ID;
 - a sort button that switches between Impact, Name and Pack (the namespace), each falling back to impact and then `order` for ties;
