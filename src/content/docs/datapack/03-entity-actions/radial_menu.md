@@ -15,6 +15,8 @@ Type ID: `apoli:radial_menu`
 | --- | --- | --- | --- |
 | `entries` | array of entry objects | _required_ | The slices, in order. See below. |
 | `sprite_location` | [Identifier](/docs/datapack/data-types/identifier) | _optional_ | A texture used for the menu's own background sprites. |
+| `closeable` | [Boolean](/docs/datapack/data-types/boolean/) | `true` | Whether the menu can be closed with `Esc`, `E` or similar. |
+| `on_close_action` | [Entity Action Type](/docs/datapack/entity-actions) | _optional_ | The entity action to run when the menu is closed with `Esc`, `E` or similar. If `closeable` is set to false this runs when a close is attempted. |
 
 ### Entry fields
 
