@@ -39,7 +39,7 @@ If chopping a whole tree should take longer than one log, [`apoli:modify_break_s
 
 ## Merchants
 
-[`apoli:infinite_trades`](/docs/datapack/powers/infinite_trades) keeps the player's trades from using up an offer, so a villager never sells out for them. [`apoli:extra_trades`](/docs/datapack/powers/extra_trades) gives merchants trades that only players with the power can see. The items can be fixed or rolled from a loot table, and they are rolled once per merchant and saved with it.
+[`apoli:infinite_trades`](/docs/datapack/powers/infinite_trades) keeps the player's trades from using up an offer, so a villager never sells out for them. [`apoli:extra_trades`](/docs/datapack/powers/modify_trade) gives merchants trades that only players with the power can see. The items can be fixed or rolled from a loot table, and they are rolled once per merchant and saved with it.
 
 ## More new types
 
