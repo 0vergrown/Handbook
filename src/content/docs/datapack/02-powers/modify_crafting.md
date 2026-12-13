@@ -14,7 +14,7 @@ Type ID: `apoli:modify_crafting`
 |-------|------|---------|-------------|
 | `recipe` | [Identifier](/docs/datapack/data-types/identifier) | _optional_ | If set, only the result of the recipe with this ID changes. |
 | `item_action` | [Item Action Type](/docs/datapack/item-actions) | _optional_ | If set, this action runs on the recipe's result item. |
-| `item_action_after_crafting` | [Item Action Type](/docs/datapack/item-actions) | _optional_ | If set, this action runs on the result item after the recipe is crafted. |
+| `item_action_after_crafting` | [Item Action Type](/docs/datapack/item-actions) | _optional_ | If set, this action runs on the result item after the recipe is crafted. A shift-click runs it once for every item it crafts, so an action with a random part rolls again for each one. |
 | `entity_action` | [Entity Action Type](/docs/datapack/entity-actions) | _optional_ | If set, this action runs on the player when they craft the recipe. |
 | `block_action` | [Block Action Type](/docs/datapack/block-actions) | _optional_ | If set, this action runs on the block used to craft the recipe. |
 | `item_condition` | [Item Condition Type](/docs/datapack/item-conditions) | _optional_ | If set, `result` and the actions only apply when the recipe's result item passes this condition. |

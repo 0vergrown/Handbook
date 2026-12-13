@@ -21,7 +21,7 @@ Write the fields directly on the power for a single overlay, or put a list of ov
 | `draw_phase` | [String](/docs/datapack/data-types/string) | `above_hud` | `below_hud` or `above_hud`. |
 | `hide_with_hud` | [Boolean](/docs/datapack/data-types/boolean) | `true` | Hides it when the HUD is hidden with F1. |
 | `visible_in_third_person` | [Boolean](/docs/datapack/data-types/boolean) | `false` | Keeps drawing it in third person. |
-| `gui_scale_lock` | [Integer](/docs/datapack/data-types/integer) | `0` | Draws at this fixed GUI scale instead of the viewer's. `0` follows the viewer's setting. |
+| `gui_scale_lock` | [Integer](/docs/datapack/data-types/integer) or [Expression](/docs/datapack/data-types/expression) | `0` | Draws at this fixed GUI scale instead of the viewer's. `0` follows the viewer's setting. See [Locking the GUI scale](#locking-the-gui-scale). |
 | `x`, `y` | [Expression](/docs/datapack/data-types/expression) | `0` | Offset in GUI pixels from the anchor. `y` grows downward. |
 | `width`, `height` | [Expression](/docs/datapack/data-types/expression) | the whole screen | Size of the drawn quad in GUI pixels. Leave both out for the full-screen behaviour. |
 | `anchor` | [String](/docs/datapack/data-types/string) | `top_left` | The point of the screen `x` and `y` are measured from: `top_left`, `top_center`, `top_right`, `left`, `center`, `right`, `bottom_left`, `bottom_center` or `bottom_right`. |
@@ -35,7 +35,7 @@ Write the fields directly on the power for a single overlay, or put a list of ov
 
 The power's own top-level `condition` still gates the whole power, and the per-overlay `condition` decides each layer inside `overlays`. Writing both `overlays` and the flat fields on one power isn't an error, but only `overlays` is used.
 
-`x`, `y`, `width`, `height`, `u`, `v`, `strength`, `red`, `green` and `blue` are [expressions](/docs/datapack/data-types/expression), so they can read resources and entity state. That makes counters, meters and fading tints possible without one power per step.
+`x`, `y`, `width`, `height`, `u`, `v`, `strength`, `red`, `green`, `blue` and `gui_scale_lock` are [expressions](/docs/datapack/data-types/expression), so they can read resources and entity state. That makes counters, meters and fading tints possible without one power per step.
 
 A plain number in any of those fields is folded once when the pack loads and costs nothing to draw, so `"strength": 0.6` is a constant that is never evaluated. A real expression is evaluated once per overlay entry per frame, which is a handful of arithmetic. That is fine for a tint that follows a resource, but keep it to arithmetic on resources and entity state, and do the expensive work in the power's `condition`.
 
@@ -57,6 +57,23 @@ By default an overlay is laid out in the viewer's GUI scale units, so the same p
 At `gui_scale_lock: 2` that ring is 96 real pixels across on every client. Lower numbers give a smaller, sharper overlay on a big monitor, and higher numbers give a chunkier one. It applies to the whole entry, so `x`, `y`, `width`, `height` and `anchor` are all measured in the locked units.
 
 Use it for anything that has to be a consistent physical size: a reticle, a vignette that must not swallow the screen at GUI scale 4, or a frame designed against a fixed pixel grid. Leave it at `0` for HUD elements that sit alongside the vanilla hotbar and hearts, which follow the viewer's scale.
+
+The lock can also be an expression, worked out every frame from the viewer's screen with the `gui_scale`, `gui_width`, `gui_height`, `window_width` and `window_height` [variables](/docs/datapack/data-types/expression#bound-variables). A result of `0` or less follows the viewer's setting, the same as leaving the field out.
+
+```json
+{
+    "type": "apoli:overlay",
+    "texture": "example:textures/gui/combo_panel.png",
+    "gui_scale_lock": "max(1, min(gui_scale, floor((window_width / 2 - 100 * gui_scale) / 84)))",
+    "anchor": "bottom_left",
+    "x": 4,
+    "y": -4,
+    "width": 80,
+    "height": 40
+}
+```
+
+This panel grows with the viewer's GUI scale like the hotbar does, and drops to a smaller scale whenever an 80 pixel panel would no longer fit between the left edge of the window and the hotbar.
 
 ## Animated textures
 

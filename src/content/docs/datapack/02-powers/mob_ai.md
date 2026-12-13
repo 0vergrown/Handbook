@@ -189,6 +189,23 @@ Targets whatever last hurt the mob.
 | `alert_others` | [Boolean](/docs/datapack/data-types/boolean) | `false` | Whether mobs of the same type nearby that have no target join in. |
 | `alert_range` | [Float](/docs/datapack/data-types/float) | `10.0` | How far away those mobs can be. |
 
+### `defend`
+
+Guards another entity. The mob targets whatever hurts the entity it protects, and whatever that entity attacks, so it fights at the side of its owner or a player you pick.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `priority` | [Integer](/docs/datapack/data-types/integer) | `1` | |
+| `protect` | [String](/docs/datapack/data-types/string) | `"owner"` | `owner` protects the mob's owner, so it only works on tamed mobs. `nearest` protects the nearest living entity in `range` that passes `protect_condition`. |
+| `protect_condition` | [Bi-entity Condition Type](/docs/datapack/bientity-conditions) | _optional_ | Limits who can be protected. The actor is the holder and the target is the protected entity. It is checked again every `interval` ticks, and the mob stops guarding an entity that no longer passes. |
+| `range` | [Float](/docs/datapack/data-types/float) | `16.0` | How far `nearest` looks for an entity to protect, and how far the mob looks for entities the protected one has hurt. The mob lets a target go once it is twice this far away. |
+| `attackers` | [Boolean](/docs/datapack/data-types/boolean) | `true` | Whether the mob targets whatever hurts the protected entity. |
+| `attacked` | [Boolean](/docs/datapack/data-types/boolean) | `true` | Whether the mob targets whatever the protected entity hurts, including an entity it hit before the mob started guarding it. |
+| `interval` | [Integer](/docs/datapack/data-types/integer) | `10` | How often, in ticks, the mob looks for an entity to protect with `nearest`, checks `protect_condition` again and looks around for entities the protected one has hurt. A new hit on or by the protected entity is noticed right away. |
+| `bientity_condition` | [Bi-entity Condition Type](/docs/datapack/bientity-conditions) | _optional_ | Limits who the mob fights. The actor is the holder and the target is the attacker or the entity that was hurt. |
+
+The mob never targets the entity it protects. Like the other target types, `defend` only picks the target, so the mob needs an attack of its own or a `melee_attack` goal to fight.
+
 ## On a player
 
 A player with this power gets an invisible stand-in mob that copies them, and the goals run on the stand-in. While a goal moves the player, it replaces their own movement keys. `remove` has nothing to remove on a player. Goals pause while the player is possessing an entity or is possessed, and spectators are left alone. [`apoli:mob_pathing`](/docs/datapack/powers/mob_pathing) decides whether a player driven this way may break blocks, place blocks, jump gaps and sprint.
@@ -267,3 +284,43 @@ Given to zombies through a [global power set](/docs/datapack/introduction/powers
 ```
 
 While the player holds wheat seeds in their off hand, they walk around on their own, harvesting fully grown crops within 12 blocks, replanting them and picking up the drops.
+
+```json
+{
+    "type": "apoli:mob_ai",
+    "remove": ["targets", "panic"],
+    "goals": [
+        {
+            "type": "apoli:melee_attack",
+            "speed": 1.3
+        },
+        {
+            "type": "apoli:follow",
+            "target": "nearest",
+            "bientity_condition": {
+                "type": "apoli:in_entity_set",
+                "set": "example:bodyguard/master"
+            },
+            "range": 32,
+            "teleport_distance": 24
+        }
+    ],
+    "targets": [
+        {
+            "type": "apoli:defend",
+            "protect": "nearest",
+            "protect_condition": {
+                "type": "apoli:in_entity_set",
+                "set": "example:bodyguard/master"
+            },
+            "range": 32
+        }
+    ],
+    "never_target": {
+        "type": "apoli:in_entity_set",
+        "set": "example:bodyguard/master"
+    }
+}
+```
+
+The mob follows the entity stored in its `example:bodyguard/master` [entity set](/docs/datapack/powers/entity_set), attacks anything that hurts that entity or gets hit by it, and never turns on it.

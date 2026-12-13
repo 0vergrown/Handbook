@@ -233,6 +233,9 @@ Variables are resolved when the expression is compiled and read live from the en
 | `block_light` | The block light at the entity's feet, from 0 to 15, from torches, lava, glowstone and the like. |
 | `sky_light` | The sky light at the entity's feet, from 0 to 15, whatever the time of day. |
 | `night_vision` | The strength of the entity's Night Vision effect: `0` without it, `1` while it has more than 10 seconds left, then flickering between `0.4` and `1` as it runs out, which is the value the game renders with. |
+| `gui_scale` | The GUI scale of the player looking at the screen, such as `3` at GUI scale 3, or the scale the game picked under Auto. `1` on the server. |
+| `gui_width`, `gui_height` | The size of the viewer's screen in GUI pixels, the units overlays and GUIs are laid out in. `0` on the server. |
+| `window_width`, `window_height` | The size of the viewer's game window in real pixels. `0` on the server. |
 
 ### Reading the surroundings
 

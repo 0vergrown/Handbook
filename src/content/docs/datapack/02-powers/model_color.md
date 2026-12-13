@@ -11,7 +11,7 @@ Type ID: `apoli:model_color`
 The tint shows in first person as well as third person, and it can tint individual model parts instead of the whole model (see the `parts` field). Apace's Apoli does neither.
 
 > [!NOTE]
-> The tint multiplies, so it can only darken the texture, and multiplying by white (1.0, 1.0, 1.0) would normally do nothing. As a special case, writing out `"red": 1.0, "green": 1.0, "blue": 1.0`, with all three present in the JSON, whitens the model using vanilla's white overlay channel. That is the same effect as a charged creeper's flash, capped at roughly 75% white by the render pipeline. Leaving the fields out, so they only default to 1.0, doesn't whiten the model, so a power that only sets `alpha` for a ghostly look keeps its normal colours. When the three fields are expressions, the model whitens on the frames where all three come out at 1.0 or more. This works for the whole model and for individual `parts` entries alike.
+> The tint multiplies, so it can only darken the texture, and multiplying by white (1.0, 1.0, 1.0) would normally do nothing. As a special case, writing out `"red": 1.0, "green": 1.0, "blue": 1.0`, with all three present in the JSON, whitens the model using vanilla's white overlay channel. That is the same effect as a creeper's flash before it explodes, capped at roughly 75% white by the render pipeline. Leaving the fields out, so they only default to 1.0, doesn't whiten the model, so a power that only sets `alpha` for a ghostly look keeps its normal colours. Whitening also works with an `alpha` below 1.0, so a model can be pale and see-through at once. When the three fields are expressions, the model whitens on the frames where all three come out at 1.0 or more. This works for the whole model and for individual `parts` entries alike.
 
 ## Fields
 
@@ -73,6 +73,18 @@ This tints only the head red and the left arm blue, and leaves the rest of the m
 ```
 
 This drains the green and blue out of the model as the entity loses health, so it turns redder the more hurt it is, and makes it translucent while its armor value is 10 or less.
+
+```json
+{
+  	"type": "apoli:model_color",
+  	"red": 1.0,
+  	"green": 1.0,
+  	"blue": 1.0,
+  	"alpha": 0.5
+}
+```
+
+The entity turns a ghostly white and half see-through, so the world shows through its pale model.
 
 ## Disguises
 

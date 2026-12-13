@@ -22,7 +22,7 @@ Type ID: `apoli:item_on_item`
 | `entity_action` | [Entity Action Type](/docs/datapack/entity-actions) | _optional_ | If set, this action runs on the player after they use one item on another. |
 | `click_type` | [String](/docs/datapack/data-types/string) or [Integer](/docs/datapack/data-types/integer) | `"secondary"` | Which click runs the actions: `"primary"` (or `0`) is a left-click, and `"secondary"` (or `1`) is a right-click. |
 
-The using item is the stack on your cursor, and the on item is the stack in the slot you click. A matching power replaces the normal pick up or swap for that click, but items with their own click behaviour still go first, so a bundle on the cursor wins over the power.
+The using item is the stack on your cursor, and the on item is the stack in the slot you click. A matching power replaces the normal pick up or swap for that click, but items with their own click behaviour still go first, so a bundle on the cursor wins over the power. In the creative inventory, the power works in the Survival Inventory tab.
 
 `result` and `result_item_action` put the result stack into the clicked slot if `on_item_action` (or `result_from_on_stack`) emptied it. Otherwise it goes into the player's inventory, and it drops at their feet if there is no room.
 

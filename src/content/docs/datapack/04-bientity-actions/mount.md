@@ -41,7 +41,7 @@ Type ID: `apoli:mount`
 > The offset is added on top of whatever seat the vehicle would normally use, so it works on every vehicle: plain mobs, players, and the vanilla mounts that define their own seat position (horses, camels, llamas, striders, boats and minecarts).
 
 > [!NOTE]
-> A rider on a player behaves like a rider on any other mount. It gets off with the sneak key or with [`apoli:dismount`](/docs/datapack/entity-actions/dismount), and every client sees it, including the carried player's own. The offset looks the same to everyone: the rider, the carried player and anyone watching.
+> A rider on a player behaves like a rider on any other mount. It gets off with the sneak key or with [`apoli:dismount`](/docs/datapack/entity-actions/dismount), and every client sees it, including the carried player's own. The offset looks the same to everyone: the rider, the carried player and anyone watching. A player who logs out while riding another player gets off first, and the player underneath stays in the world for everyone else. If the player underneath logs out instead, the rider gets off and stays in the world.
 
 > [!TIP]
 > If the actor is already riding the target, `apoli:mount` still applies or replaces the offset without mounting again. That makes it useful for moving a rider that climbed on in the ordinary way.
