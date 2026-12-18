@@ -23,6 +23,10 @@ A name matches its class and every subclass, so `held_item` also covers the play
 | Name | Hides |
 |------|-------|
 | `armor` | worn armor on humanoid mobs and players |
+| `armor_head` | the worn helmet only, leaving other head items to `head` |
+| `armor_chest` | the worn chestplate |
+| `armor_legs` | the worn leggings |
+| `armor_feet` | the worn boots |
 | `cape` | the player cape (and the elytra texture slot) |
 | `cat_collar` | a tamed cat's collar |
 | `creeper_power` | the charged creeper swirl |
