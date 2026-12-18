@@ -56,6 +56,22 @@ The 1.20.1 build registers both itself, as `apoli:player.block_interaction_range
 
 Reach that another mod grants stacks with these attributes on both the client and the server. Reach Entity Attributes, which many 1.20.1 mods bundle, is the common case: a tool with a `reach-entity-attributes:reach` modifier and an Apoli reach power add up. In Apoli powers, `reach-entity-attributes:reach` and `reach-entity-attributes:attack_range` also work as names for block and entity reach.
 
+## Newer attributes on 1.20.1
+
+The 1.20.1 build also registers the attributes vanilla added for enchantments in 1.21, as `apoli:generic.burning_time` and so on. The `minecraft:` names work as aliases, with or without the `generic.` or `player.` part, and each attribute changes the same thing it changes in vanilla:
+
+| Attribute | Default | Range | What it changes |
+|-----------|---------|-------|-----------------|
+| `minecraft:generic.burning_time` | `1.0` | 0 to 1024 | Multiplies how long the entity burns after it catches fire. |
+| `minecraft:generic.explosion_knockback_resistance` | `0.0` | 0 to 1 | The share of explosion knockback the entity ignores. |
+| `minecraft:generic.movement_efficiency` | `0.0` | 0 to 1 | How much blocks that slow walking, such as soul sand, stop slowing the entity. At `1.0` they don't slow it at all. |
+| `minecraft:generic.oxygen_bonus` | `0.0` | 0 to 1024 | Each tick underwater, the entity keeps its air with a chance of `bonus / (bonus + 1)`. |
+| `minecraft:generic.water_movement_efficiency` | `0.0` | 0 to 1 | Speed in water, like Depth Strider. `1.0` matches Depth Strider III. |
+| `minecraft:player.mining_efficiency` | `0.0` | 0 to 1024 | Added to mining speed when the held tool suits the block. |
+| `minecraft:player.sneaking_speed` | `0.3` | 0 to 1 | The share of walking speed a sneaking player keeps. |
+| `minecraft:player.submerged_mining_speed` | `0.2` | 0 to 20 | Multiplies mining speed while the player's eyes are underwater. |
+| `minecraft:player.sweeping_damage_ratio` | `0.0` | 0 to 1 | A sweep attack deals 1 plus this share of the attack damage to each other mob it hits. |
+
 ## Examples
 
 A single modifier:

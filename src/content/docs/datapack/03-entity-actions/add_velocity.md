@@ -49,3 +49,7 @@ This launches the entity forward with a strength that follows its current health
 ```
 
 This replaces the entity's motion with a dash two blocks per tick in the direction it looks, up and down included.
+
+## During a hit
+
+When the action runs while a hit is being dealt, for example on the target of an [apoli:action_on_hit](/docs/datapack/powers/action_on_hit) power, the velocity waits until the hit and its knockback are done and is then added to the knockback. With `set`, the new velocity replaces the knockback.

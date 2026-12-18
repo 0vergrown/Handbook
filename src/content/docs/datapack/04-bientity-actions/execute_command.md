@@ -12,7 +12,7 @@ Type ID: `apoli:execute_command`
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
-| `command` | [String](/docs/datapack/data-types/string) | _required_ | The command to run, without a leading `/`. |
+| `command` | [String](/docs/datapack/data-types/string) | _required_ | The command to run, without a leading `/`. It can contain [`${}` text](/docs/datapack/data-types/string-expression), read from the actor. |
 | `actor_selector` | [String](/docs/datapack/data-types/string) | `"%a"` | The text replaced with the actor's UUID. |
 | `target_selector` | [String](/docs/datapack/data-types/string) | `"%t"` | The text replaced with the target's UUID. |
 | `arguments` | Macro Arguments | _optional_ | Values for `$(key)` placeholders in `command`, including live resource values off either entity. See [Macro arguments](#macro-arguments). |

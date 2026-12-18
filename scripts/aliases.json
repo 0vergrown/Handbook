@@ -144,6 +144,9 @@
 		"spam_attack",
 		"attack_cooldown"
 	],
+	"entity conditions/disguised": [
+		"disguised_as"
+	],
 	"entity conditions/entity_set_size": [
 		"set_size"
 	],
@@ -325,11 +328,17 @@
 		"modify_damage_dealt",
 		"modify_damage_taken"
 	],
+	"powers/modify_entity_render": [
+		"perceive_as"
+	],
 	"powers/modify_fog": [
 		"blindness"
 	],
 	"powers/modify_label_render": [
 		"sync:modify_label_render"
+	],
+	"powers/modify_loot_table": [
+		"replace_loot_table"
 	],
 	"powers/modify_trade": [
 		"extra_trades"
@@ -356,6 +365,10 @@
 		"prevent_morph",
 		"shappoli:prevent_shape_change",
 		"shappoli:prevent_morph"
+	],
+	"powers/prevent_totem_pop": [
+		"prevent_totem_of_undying_use",
+		"prevent_totem_of_undying"
 	],
 	"powers/prevent_use": [
 		"prevent_entity_use",

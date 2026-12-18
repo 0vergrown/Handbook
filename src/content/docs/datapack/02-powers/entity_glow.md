@@ -17,7 +17,7 @@ In `bientity_condition`, the actor is always the entity that has the power. For 
 > To get colour values from a colour picker, divide each RGB value by 255 to get a number between 0.0 and 1.0.
 
 > [!WARNING]
-> `entity_condition` and `bientity_condition` are evaluated on the client, so only conditions the client can answer work: the world and time, entity flags and pose, equipment, `apoli:power_active`, resources and cooldowns, your own [apoli:inventory](/docs/datapack/powers/inventory) containers, and [entity sets](/docs/datapack/bientity-conditions/in_entity_set), both your own and those of any entity in view. `apoli:command`, `apoli:advancement`, `apoli:scoreboard`, `apoli:stat` and `apoli:predicate` read as `false` there. Nothing glows in first person either, because Minecraft doesn't render the camera entity, so test `apoli:self_glow` in third person (F5).
+> `entity_condition` and `bientity_condition` are evaluated on the client, so only conditions the client can answer work: the world and time, entity flags and pose, equipment, status effects, `apoli:power_active`, resources and cooldowns, your own [apoli:inventory](/docs/datapack/powers/inventory) containers, and [entity sets](/docs/datapack/bientity-conditions/in_entity_set), both your own and those of any entity in view. `apoli:command`, `apoli:advancement`, `apoli:scoreboard`, `apoli:stat` and `apoli:predicate` read as `false` there. Nothing glows in first person either, because Minecraft doesn't render the camera entity, so test `apoli:self_glow` in third person (F5).
 
 > [!NOTE]
 > A `bientity_condition` or `entity_condition` that fails to parse fails the whole power, with a log line naming it. Check the log first, because a glow that ignores its condition is usually a condition that never parsed.
@@ -75,3 +75,19 @@ This makes every entity that isn't an arthropod glow while it is in a cobweb. Th
 ```
 
 This makes every entity the player can see glow green.
+
+```json
+{
+    "type": "apoli:entity_glow",
+    "entity_condition": {
+        "type": "apoli:status_effect",
+        "effect": "minecraft:speed"
+    },
+    "use_teams": false,
+    "red": 0.0,
+    "green": 1.0,
+    "blue": 0.0
+}
+```
+
+This makes every entity with Speed glow green, and the glow ends when the effect does.

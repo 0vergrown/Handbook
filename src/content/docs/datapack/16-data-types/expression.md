@@ -117,7 +117,7 @@ An expression can build and combine three-part vectors, such as a position, a ve
 | `vec(x, y, z)` | A vector from three numbers or expressions. `vec3` is an alias. |
 | `pos` | The entity's position, the same as `vec(x, y, z)`. `position` is an alias. |
 | `eye_pos` | The position of the entity's eyes. `eye_position` is an alias. |
-| `velocity` | The entity's current motion. `motion` is an alias. |
+| `velocity` | The entity's motion, the same as `vec(velocity_x, velocity_y, velocity_z)`. `motion` is an alias. |
 | `look` | The direction the entity is looking, one block long. `facing` is an alias. |
 
 The `target_` and `actor_` prefixes work on these as on the plain variables (see [Actor and target](#actor-and-target)), so in a bi-entity action `target_pos - pos` points from the actor to the target.
@@ -216,7 +216,7 @@ Variables are resolved when the expression is compiled and read live from the en
 | `fall_distance` | The current fall distance in blocks. |
 | `x`, `y`, `z` | The entity's position. |
 | `yaw`, `pitch` | The head's rotation in degrees. |
-| `velocity_x`, `velocity_y`, `velocity_z` | The current motion vector. |
+| `velocity_x`, `velocity_y`, `velocity_z` | The entity's motion in blocks per tick. On a client, another player or a mob reads as how far it moved in the last tick, so a render power keyed on these moves on every player's screen. |
 | `eye_y` | The height of the entity's eyes, as a Y coordinate. |
 | `look_x`, `look_y`, `look_z` | The direction the entity is looking, as the parts of a vector one block long. |
 | `food` | The food level, from 0 to 20. Players only, otherwise `0`. |
@@ -334,6 +334,8 @@ With the Origins mod installed, five more are registered:
 Origins also registers the plain variables `origin_count` (the number of layers with an origin that isn't empty) and `is_swapped` (`1` while any layer is swapped).
 
 [Birdsong](/docs/compat/birdsong/overview#expression-variables) adds five voice chat variables, such as `voice_loudness` and `voice_speaking`. Without Birdsong, Apoli still accepts those five names and reads them as `0`.
+
+Text can be read inside an expression with the `str_` functions, such as `str_length[name]` and `str_contains[mainhand_name, 'Sword']`. See [In numeric expressions](/docs/datapack/data-types/string-expression#in-numeric-expressions).
 
 Unknown variable names, unknown functions and any other syntax error are an error when the pack loads. The power (or other JSON file) containing the expression fails to parse, and the error message names the expression and the position of the problem. Apoli has one compiled expression engine and no fallback evaluator.
 

@@ -9,7 +9,7 @@ This is Apoli 1.111.0 and Origins 1.47.3, on Fabric 1.20.1, Fabric 1.21.1 and Ne
 
 ## apoli:replace_loot_table works
 
-[`apoli:replace_loot_table`](/docs/datapack/powers/replace_loot_table) loaded without complaint and then never replaced anything. It does now, on all three loaders. Killed mobs, broken blocks, opened chests, fishing and piglin bartering all roll the replacement, `apoli:replaced_loot_table` inside a replacement rolls the table it replaced, and `priority` decides which of several replacements wins. An invalid regular expression in `replace` is reported when the power loads, and a replacement table that doesn't exist is skipped with a warning.
+[`apoli:replace_loot_table`](/docs/datapack/powers/modify_loot_table) loaded without complaint and then never replaced anything. It does now, on all three loaders. Killed mobs, broken blocks, opened chests, fishing and piglin bartering all roll the replacement, `apoli:replaced_loot_table` inside a replacement rolls the table it replaced, and `priority` decides which of several replacements wins. An invalid regular expression in `replace` is reported when the power loads, and a replacement table that doesn't exist is skipped with a warning.
 
 The page's example of double drops used `name` for its nested `minecraft:loot_table` entry, which 1.21.1 rejects. It uses `value` now, the 1.21.1 field.
 

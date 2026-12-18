@@ -12,8 +12,9 @@ Type ID: `apoli:execute_command`
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
-| `command` | [String](/docs/datapack/data-types/string) | _required_ | The command to run. |
+| `command` | [String](/docs/datapack/data-types/string) | _required_ | The command to run. It can contain [`${}` text](/docs/datapack/data-types/string-expression), which is filled in before the `$(key)` placeholders. |
 | `arguments` | Macro Arguments | _optional_ | Values for `$(key)` placeholders in `command`, including live resource values. See [Macro arguments](#macro-arguments). |
+| `facing` | [String](/docs/datapack/data-types/string) | _optional_ | `sun` or `moon`. Turns the command towards the sun or the moon and starts local coordinates (`^ ^ ^`) at the entity's eyes, so they aim at it from there. `~ ~ ~` still starts at the entity's feet. [apoli:execute_towards_sun](/docs/datapack/entity-actions/execute_towards_sun) and [apoli:execute_towards_moon](/docs/datapack/entity-actions/execute_towards_moon) set it for you. |
 
 ## Examples
 

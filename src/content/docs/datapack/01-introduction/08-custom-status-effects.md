@@ -27,6 +27,7 @@ Put a file in `data/<namespace>/effects/<name>.json`. The file's path is the eff
 |-------|------|---------|-------------|
 | `type` | [String](/docs/datapack/data-types/string) | _required_ | The effect's category: `beneficial`, `harmful` or `neutral`, written in lower case or all upper case (`HARMFUL`). It sets the colour of the effect's line in potion tooltips and which row the effect sits in on the HUD. |
 | `powers` | [Array](/docs/datapack/data-types/array) of [Identifier](/docs/datapack/data-types/identifier) | _required_ | The powers an entity holds while it has the effect. An empty array makes an effect with no powers. |
+| `amplifier_powers` | [Object](/docs/datapack/data-types/object) | _optional_ | Powers that take the place of `powers` from a given level upwards. Each key is an amplifier written as a string from `"0"` to `"255"`, where `"0"` is level I and `"1"` is level II, and each value is an [Array](/docs/datapack/data-types/array) of [Identifier](/docs/datapack/data-types/identifier). See [Powers by level](#powers-by-level). |
 | `r` | [Float](/docs/datapack/data-types/float) | `0` | Red part of the effect's colour, from `0` to `1`. |
 | `g` | [Float](/docs/datapack/data-types/float) | `0` | Green part of the effect's colour, from `0` to `1`. |
 | `b` | [Float](/docs/datapack/data-types/float) | `0` | Blue part of the effect's colour, from `0` to `1`. |
@@ -46,6 +47,8 @@ effect clear @s example:frenzy
 give @s minecraft:potion[potion_contents={custom_effects:[{id:"example:frenzy",duration:600}]}]
 ```
 
+The last command gives a potion of the effect. To make that potion in a brewing stand, add a [brewing recipe](/docs/datapack/introduction/brewing-recipes#potions-that-grant-powers) for it.
+
 In an Apoli action, use it like any other [Status Effect Instance](/docs/datapack/data-types/status-effect-instance):
 
 ```json
@@ -61,11 +64,40 @@ In an Apoli action, use it like any other [Status Effect Instance](/docs/datapac
 
 ## How the powers are granted
 
-- When the effect is applied, the entity is granted each power in `powers`, with the source `apoli:effect/<namespace>/<path>`, so `example:frenzy` grants from `apoli:effect/example/frenzy`. Mobs get them too, even if they had no powers before. The source is separate from every power ID, so a power that happens to share the effect's ID keeps its own grants when the effect ends.
+- When the effect is applied, the entity is granted each power in `powers` (or the list from `amplifier_powers` for the effect's level), with the source `apoli:effect/<namespace>/<path>`, so `example:frenzy` grants from `apoli:effect/example/frenzy`. Mobs get them too, even if they had no powers before. The source is separate from every power ID, so a power that happens to share the effect's ID keeps its own grants when the effect ends.
 - When the effect ends, those powers are revoked. That covers the effect running out, milk, `/effect clear`, [`apoli:clear_effect`](/docs/datapack/entity-actions/clear_effect) and death. A player who respawns does not keep them.
 - Only the effect's own grant is removed. If an origin, a command or another effect also granted the same power, the entity keeps it.
-- Applying the effect again while it is active follows Minecraft's usual rules: a stronger or longer instance replaces the current one. The powers are not granted a second time.
+- Applying the effect again while it is active follows Minecraft's usual rules: a stronger or longer instance replaces the current one. The powers are not granted a second time, unless the level changes and `amplifier_powers` lists other powers for the new level.
 - A power ID that does not exist is skipped, and the log says which effect listed it.
+
+## Powers by level
+
+`amplifier_powers` gives an effect different powers at different levels. The entity holds the list under the highest key that isn't above the effect's amplifier, and below the lowest key it holds `powers`.
+
+```json title="data/example/effects/wounded.json"
+{
+    "type": "harmful",
+    "powers": [
+        "example:wounded_slowness"
+    ],
+    "amplifier_powers": {
+        "1": [
+            "example:wounded_slowness",
+            "example:wounded_bleeding"
+        ]
+    },
+    "r": 0.55,
+    "g": 0.05,
+    "b": 0.05,
+    "name": "Wounded"
+}
+```
+
+Wounded I (amplifier `0`) grants `example:wounded_slowness`, and Wounded II and every level above it grant both powers.
+
+The powers follow the effect's level as it changes. A stronger instance switches to its list straight away, and when it runs out and a weaker instance that was still running underneath takes over, the entity goes back to the weaker list. A power listed for both levels stays granted through the switch, so its added and removed actions don't run again. Each list replaces `powers` for its levels, so repeat any power that the higher levels should keep, as the example does with `example:wounded_slowness`.
+
+The [apoli:status_effect](/docs/datapack/entity-conditions/status_effect) condition can also read the level from inside a power with `min_amplifier`. Apoli sends every entity's effects to the players around it, so that works in powers checked on the client too, such as the ones that change how the entity looks. Use `amplifier_powers` when each level should hold different powers, and the condition when one power only needs to check the level.
 
 ## Name and icon
 

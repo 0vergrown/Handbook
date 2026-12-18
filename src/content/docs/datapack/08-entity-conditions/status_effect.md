@@ -18,6 +18,11 @@ Type ID: `apoli:status_effect`
 | `min_duration` | [Integer](/docs/datapack/data-types/integer) | `-1` | The fewest ticks the effect can have left. |
 | `max_duration` | [Integer](/docs/datapack/data-types/integer) | `2147483647` | The most ticks the effect can have left. |
 
+An effect with infinite duration has `-1` ticks left, so any `min_duration` of `0` or more rules it out, and it passes every `max_duration` of `-1` or more.
+
+> [!NOTE]
+> Apoli sends every living entity's status effects to the players close enough to see it, so this condition gives the same answer on the server and on each client. Powers that check their condition on the client, such as [apoli:entity_glow](/docs/datapack/powers/entity_glow) and [apoli:model_color](/docs/datapack/powers/model_color), can react to the effects of other entities.
+
 ## Examples
 
 ```json

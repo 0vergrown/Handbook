@@ -27,8 +27,8 @@ Every power type shares these seven fields. All other fields depend on the type.
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
 | `type` | [Identifier](/docs/datapack/data-types/identifier) | _required_ | Which power type this is. |
-| `name` | [Text Component](/docs/datapack/data-types/text-component) | auto | The display name. Falls back to a translation key. |
-| `description` | [Text Component](/docs/datapack/data-types/text-component) | auto | The description shown in menus. Falls back to a translation key. |
+| `name` | [Text Component](/docs/datapack/data-types/text-component) | auto | The display name. Falls back to a translation key. It can contain [`${}` text](/docs/datapack/data-types/string-expression), filled in for the player looking at it. |
+| `description` | [Text Component](/docs/datapack/data-types/text-component) | auto | The description shown in menus. Falls back to a translation key. It can contain [`${}` text](/docs/datapack/data-types/string-expression) like `name`. |
 | `condition` | [Entity Condition](/docs/datapack/introduction/conditions) | _optional_ | The power is only active while this passes. |
 | `hidden` | [Boolean](/docs/datapack/data-types/boolean) | `false` | Hides the power from the origin and power screens. |
 | `tags` | string or list of strings | `[]` | Free-form labels. Actions that work on powers can select powers by tag instead of by ID. See [Tagging powers](#tagging-powers). |

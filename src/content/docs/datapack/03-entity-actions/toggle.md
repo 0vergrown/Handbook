@@ -4,7 +4,7 @@ description: "Switches a toggle power on or off."
 navigation_title: "Toggle"
 ---
 
-Switches a power that uses the [Toggle power type](/docs/datapack/powers/toggle) on if it is off, and off if it is on.
+Switches a power that uses the [Toggle power type](/docs/datapack/powers/toggle) on if it is off, and off if it is on. The power's `turn_on_action` or `turn_off_action` runs as it switches.
 
 Type ID: `apoli:toggle`
 

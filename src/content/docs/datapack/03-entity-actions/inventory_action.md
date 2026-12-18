@@ -46,6 +46,13 @@ Type ID: `apoli:inventory_action`
 | `retain_ownership` | [Boolean](/docs/datapack/data-types/boolean) | `true` | For `drop` only: keeps the dropping entity as the item's thrower. |
 | `amount` | [Integer](/docs/datapack/data-types/integer) | _optional_ | For `drop` only: splits this many off each matching stack instead of dropping the whole stack. |
 
+> [!NOTE]
+> A `slot` or `slots` entry that isn't a slot name drops the whole action, and the log names the entry.
+
+## The cursor and crafting grid
+
+On a player, the item held on the mouse cursor and the 2×2 crafting grid of the inventory screen count as part of the inventory. Without `slot` or `slots`, every operation also goes through whatever they hold, after the rest of the inventory, and they count toward `limit` in that order. Name them as `player.cursor` and `player.crafting.0` to `player.crafting.3` to act on those slots only. Only a `replace` that names one of them puts an item into it while it is empty.
+
 ## Entities that aren't players
 
 On a mob, or any living entity that isn't a player, the inventory is its equipment: the main hand, the off hand and the four armour slots, plus the body armour slot on 1.21.1. Mobs that carry items of their own, such as villagers, allays and piglins, add those slots after the equipment.

@@ -32,8 +32,8 @@ Origins live in `data/<namespace>/origins/`, and the file name is the origin's I
 | `powers` | [Array](/docs/datapack/data-types/array) of [power entries](#hiding-powers-in-the-gui) | `[]` | The Apoli powers this origin grants. |
 | `icon` | [Icon](/docs/datapack/data-types/icon) | _optional_ | The item or texture shown in the selection screen. |
 | `impact` | [Integer](/docs/datapack/data-types/integer) from 0 to 3, or `none`, `low`, `medium` or `high` | `0` | The impact dots that show how strong the origin is. [origins:impact](/docs/datapack/origins/impact) reads it back. |
-| `name` | [Text Component](/docs/datapack/data-types/text-component) | _a translation key_ | The origin's display name. Without it, the translation key `origin.<namespace>.<path>.name` is used. |
-| `description` | [Text Component](/docs/datapack/data-types/text-component) | _a translation key_ | The lore shown in the selection screen. Without it, the translation key `origin.<namespace>.<path>.description` is used. |
+| `name` | [Text Component](/docs/datapack/data-types/text-component) | _a translation key_ | The origin's display name. Without it, the translation key `origin.<namespace>.<path>.name` is used. It can contain [`${}` text](/docs/datapack/data-types/string-expression), filled in for the player looking at it. |
+| `description` | [Text Component](/docs/datapack/data-types/text-component) | _a translation key_ | The lore shown in the selection screen. Without it, the translation key `origin.<namespace>.<path>.description` is used. It can contain [`${}` text](/docs/datapack/data-types/string-expression) like `name`. |
 | `order` | [Integer](/docs/datapack/data-types/integer) | _last_ | The sort position in the screen. Origins are sorted by impact first, lowest first, then by `order`, and an origin without an `order` goes after those that have one. |
 | `loading_priority` | [Integer](/docs/datapack/data-types/integer) | `0` | When several packs define the same ID, the highest value wins. |
 | `unchoosable` | [Boolean](/docs/datapack/data-types/boolean) | `false` | The origin exists but can't be picked, as with an admin origin. |

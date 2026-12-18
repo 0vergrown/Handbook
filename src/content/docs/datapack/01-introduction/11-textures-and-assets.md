@@ -69,7 +69,8 @@ The `assets` folder of a data pack is sent to players and loaded on their game a
 
 This draws `assets/mypack/geo/tail.geo.json` from the data pack's `assets` folder, textured with `assets/mypack/textures/entity/tail.png`.
 
-- Only data packs in the world's `datapacks` folder are read, as a folder or as a zip. Packs that come from a mod or from the game aren't. A pack installed as a mod loads its files on its own, as [Packs installed as mods](#packs-installed-as-mods) explains.
+- Every enabled data pack that is a folder or a zip file on the server's disk is read, wherever it was loaded from: the world's `datapacks` folder, or a folder that a mod for global data packs adds. The game's own packs and packs inside a mod's jar aren't. A pack installed as a mod loads its files on its own, as [Packs installed as mods](#packs-installed-as-mods) explains.
+- Symbolic links inside the `assets` folder are skipped.
 - When two data packs hold the same file, the later pack wins, as it does for data.
 - The pack sits above the player's own resource packs, so its files replace files of the same name in them, and the player can't turn it off in the pack menu.
 - A file path is `<namespace>/<path>`, made of characters an ID allows, and at most 256 characters. A file with any other name is skipped with a warning.
@@ -85,7 +86,7 @@ A data pack can also be turned into a mod, for example with Modrinth's "Package 
 
 These files load with the rest of the game's resources when it starts. The server never sends them, so nothing is downloaded or cached for them and they cause no extra resource reload. They are ordinary resources on that game, so the parts of Apoli in the warning under [Data pack textures](#data-pack-textures) find them too.
 
-Players who don't have the mod get none of these files. To reach those players, put the pack in the world's `datapacks` folder too.
+Players who don't have the mod get none of these files. To reach those players, put the pack in the world's `datapacks` folder too, or in any other folder the server loads data packs from.
 
 When the same pack is both in the `datapacks` folder and installed as a mod on a player's game, the server still sends its list, and the player's game checks each file against what it already has:
 
@@ -97,13 +98,13 @@ When the same pack is both in the `datapacks` folder and installed as a mod on a
 
 | Limit | Textures | Assets |
 | --- | --- | --- |
-| One file | 2 MB | 16 MB |
-| Number of files | 1024 | 4096 |
-| All files together | 32 MB | 64 MB |
+| One file | 2 MB | 16 MB, up to the total in the [server config](#server-config) |
+| Number of files | 1024 | 4096, up to 16384 in the server config |
+| All files together | 32 MB | 64 MB, up to 250 MB in the server config |
 | Name | 200 characters for the whole ID | 256 characters for the path |
 | Image size | 4096 by 4096 pixels | |
 
-The server skips a file over a limit and writes a warning in its log. An empty file is skipped without one. On the player's game, all data pack textures together may use about 48 million pixels, which is roughly 190 MB of video memory. A texture that would go past that is skipped and the game's log says so.
+The server skips a file that is too big or has too long a name, and writes a warning in its log. Once the files reach the number or total size limit, the rest are left out, with one warning. An empty file is skipped without one. On the player's game, all data pack textures together may use about 48 million pixels, which is roughly 190 MB of video memory. A texture that would go past that is skipped and the game's log says so.
 
 ## How the files travel
 
@@ -113,13 +114,18 @@ The cache lives in the game folder, in `apoli-texture-cache` for textures and `a
 
 ## Server config
 
-`config/apoli-pack-assets.json` on the server turns either part off. The server creates it with both on the first time it starts.
+`config/apoli-pack-assets.json` on the server turns either part off and sets the asset limits. The server creates it with the defaults the first time it starts, and adds any setting the file is missing.
 
 ```json title="config/apoli-pack-assets.json"
 {
   "data_pack_textures": true,
-  "data_pack_assets": true
+  "data_pack_assets": true,
+  "data_pack_assets_max_total_mb": 64,
+  "data_pack_assets_max_file_mb": 16,
+  "data_pack_assets_max_files": 4096
 }
 ```
+
+The total can be 1 to 250 MB, one file 1 MB up to the total, and the number of files 1 to 16384. A value outside those ranges is moved inside them, with a warning in the log. Players download up to 250 MB and 16384 files from a server, so a higher setting on the server doesn't need a change on their side.
 
 The file is read once when the server starts, so a change needs a restart. When a part is off, players are sent an empty list for it, and anything they already received from this server for that part is dropped.

@@ -43,6 +43,8 @@ Type ID: `apoli:modify_entity_data`
 - Rabbits skip the killer bunny when stepping or picking at random. Name it with `"evil"` to get it.
 - Shulkers accept `color` and `variant` alike, and `"none"` gives back the default shell.
 
+The `entity_data` field of [apoli:modify_entity_render](/docs/datapack/powers/modify_entity_render) takes the same `data` and `value` fields to set how an entity looks to one player, without changing the real entity.
+
 ## Examples
 
 ```json

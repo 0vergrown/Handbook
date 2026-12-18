@@ -12,7 +12,7 @@ Type ID: `apoli:execute_command`
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
-| `command` | [String](/docs/datapack/data-types/string) | _required_ | The command to run. |
+| `command` | [String](/docs/datapack/data-types/string) | _required_ | The command to run. It can contain [`${}` text](/docs/datapack/data-types/string-expression), read from the entity behind the action when there is one. |
 | `arguments` | Macro Arguments | _optional_ | Values for `$(key)` placeholders in `command`, including live resource values. See [Macro arguments](#macro-arguments). |
 
 ## Examples

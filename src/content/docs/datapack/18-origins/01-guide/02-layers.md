@@ -31,7 +31,7 @@ Layers live in `data/<namespace>/origin_layers/`.
 | `origins` | [Array](/docs/datapack/data-types/array) of [conditioned origins](#conditioned-origins) | _required_ | The origins offered in this layer. |
 | `order` | [Integer](/docs/datapack/data-types/integer) | `0` | The order in which several layers are chosen, lowest first. |
 | `enabled` | [Boolean](/docs/datapack/data-types/boolean) | `true` | Whether the layer is active. |
-| `name` | [String](/docs/datapack/data-types/string) | _a translation key_ | The translation key for the layer's title. Without it, `layer.<namespace>.<path>.name` is used. |
+| `name` | [String](/docs/datapack/data-types/string) | _a translation key_ | The translation key for the layer's title. Without it, `layer.<namespace>.<path>.name` is used. The translation can contain [`${}` text](/docs/datapack/data-types/string-expression), filled in for the player looking at it. |
 | `gui_title` | [Object](/docs/datapack/data-types/object) | `{}` | The translation keys `choose_origin` and `view_origin` for the two screens. They fall back to `layer.<namespace>.<path>.choose_origin.name` and `layer.<namespace>.<path>.view_origin.name`. |
 | `missing_name` | [String](/docs/datapack/data-types/string) | `""` | The translation key shown when the player has no origin in this layer. |
 | `missing_description` | [String](/docs/datapack/data-types/string) | `""` | The translation key for that placeholder's description. |

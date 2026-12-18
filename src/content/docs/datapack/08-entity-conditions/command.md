@@ -15,7 +15,7 @@ Type ID: `apoli:command`
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
-| `command` | [String](/docs/datapack/data-types/string) | _required_ | The command to run. |
+| `command` | [String](/docs/datapack/data-types/string) | _required_ | The command to run. It can contain [`${}` text](/docs/datapack/data-types/string-expression). |
 | `comparison` | [Comparison](/docs/datapack/data-types/comparison) | _required_ | How the command's result, an integer, is compared with `compare_to`. |
 | `compare_to` | [Integer](/docs/datapack/data-types/integer) | _required_ | The number the result is compared with. |
 

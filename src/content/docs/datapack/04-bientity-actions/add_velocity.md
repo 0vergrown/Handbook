@@ -43,6 +43,10 @@ This pulls the target toward the actor.
 
 With `space` set, `x`, `y` and `z` are read in that frame instead of being rotated into the frame from the actor to the target. Use `"world"` when a knockback keeps sending things into orbit: `0.6` up is exactly `0.6` up, whatever angle the target is at.
 
+## During a hit
+
+When the action runs while a hit is being dealt, as it does from [apoli:action_on_hit](/docs/datapack/powers/action_on_hit) or [apoli:modify_damage_dealt](/docs/datapack/powers/modify_damage_dealt), the velocity waits until the hit and its knockback are done and is then added to the knockback. `"y": 2` launches the target upward from the hit, and `x` and `z` push it on top of the knockback. With `set`, the new velocity replaces the knockback.
+
 ## Which entity the expressions read
 
 `x`, `y` and `z` are [expressions](/docs/datapack/data-types/expression). A bare variable reads the actor, the entity whose power fired the action, while the velocity itself is applied to the target. Use the `target_` prefix to read the entity being pushed:

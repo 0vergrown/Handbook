@@ -24,10 +24,18 @@ A [String](/docs/datapack/data-types/string) that names a slot of an entity's or
 | `horse.saddle` | | 400 |
 | `hotbar.<slot_number>` | 0 to 8 | 0 to 8 |
 | `inventory.<slot_number>` | 0 to 26 | 9 to 35 |
+| `player.crafting.<slot_number>` | 0 to 3 | 500 to 503 |
+| `player.cursor` | | 499 |
 | `villager.<slot_number>` | 0 to 7 | 300 to 307 |
 | `weapon.mainhand` | | 98 |
 | `weapon.offhand` | | 99 |
 | `weapon` | | 98 |
+
+## Player screen slots
+
+`player.cursor` is the item a player holds on the mouse cursor while a screen is open. `player.crafting.0` to `player.crafting.3` are the four slots of the 2×2 crafting grid in the player's inventory screen. Both only hold items while the screen is open, because closing it moves their items back into the inventory. Apoli accepts both names on 1.20.1 as well, where the `/item` command has neither.
+
+The crafting grid shares indices 500 to 503 with `horse.0` to `horse.3`. On a player they are the crafting grid, and on a horse, donkey or llama they are its chest slots.
 
 ## Examples
 
@@ -36,6 +44,12 @@ A [String](/docs/datapack/data-types/string) that names a slot of an entity's or
 ```
 
 This is the entity's main hand slot.
+
+```json
+"slot": "player.cursor"
+```
+
+This is the item on the player's cursor while a screen is open, such as a sword picked up in the inventory and not yet put down.
 
 ```json
 "slots": [

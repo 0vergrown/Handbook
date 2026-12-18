@@ -119,8 +119,16 @@ A power with no `badges` array gets one automatically when its type implies an o
 | Any power type with a `key` field, such as [`apoli:action_on_key_press`](/docs/datapack/powers/action_on_key_press), [`apoli:fire_projectile`](/docs/datapack/powers/fire_projectile), [`apoli:inventory`](/docs/datapack/powers/inventory) and [`apoli:action_on_key_sequence`](/docs/datapack/powers/action_on_key_sequence) | An "Active" keybind badge, using the power's own `key` (for a sequence, its first key). |
 | [`apoli:recipe`](/docs/datapack/powers/recipe) | A crafting recipe badge, built from the power's recipe. |
 
-Writing your own `badges` array replaces the automatic one instead of adding to it.
+Writing your own `badges` array replaces the automatic one instead of adding to it. An empty array hides the automatic badge and shows none:
+
+```json
+{
+  "type": "apoli:toggle",
+  "key": { "key": "key.apoli.primary_active" },
+  "badges": []
+}
+```
 
 ## Multiple powers
 
-An [`apoli:multiple`](/docs/datapack/powers/multiple) power with no badges of its own shows the merged badges of all its sub-powers, so a bundled origin trait still shows the keybinds and recipes inside it. Give the `multiple` its own `badges` array to replace that with a single summary badge.
+An [`apoli:multiple`](/docs/datapack/powers/multiple) power with no badges of its own shows the merged badges of all its sub-powers, so a bundled origin trait still shows the keybinds and recipes inside it. Give the `multiple` its own `badges` array to replace that with a single summary badge, or `"badges": []` to show no badges for it at all.
